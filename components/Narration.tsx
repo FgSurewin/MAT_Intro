@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { sentencesOf, type useSpeech } from "@/lib/speech";
+import { sentencesOf } from "@/lib/sentences";
+import type { useSpeech } from "@/lib/speech";
 
 type Speech = ReturnType<typeof useSpeech>;
 
@@ -14,18 +15,18 @@ export function PlayIcon({ playing }: { playing: boolean }) {
 
 // The spoken guide: a play button, and the words with the current sentence lit up.
 export default function Narration({ text, speech }: { text: string; speech: Speech }) {
-  const { state, at, toggle, play } = speech;
+  const { ready, seconds, state, at, toggle, play } = speech;
   const [shown, setShown] = useState(false);
-  const active = state === "playing" || state === "paused";
+  const on = state === "playing" || state === "loading";
+  const active = on || state === "paused";
   const open = shown || active;
-  const seconds = Math.max(30, Math.round(text.length / 4.2 / 10) * 10);
   return (
     <div className="narr">
       <div className="narr-row">
-        <button className="narr-play" aria-label={state === "playing" ? "暂停讲解" : "播放讲解"} onClick={toggle}><PlayIcon playing={state === "playing"} /></button>
+        {ready && <button className="narr-play" aria-label={on ? "暂停讲解" : "播放讲解"} onClick={toggle}><PlayIcon playing={on} /></button>}
         <div>
-          <strong>{state === "playing" ? "正在讲解" : state === "paused" ? "已暂停" : "听导游讲"}</strong>
-          <small>{state === "unavailable" ? "这台设备没有可用的中文语音,可以看文字" : active ? "点文字可以从那一句听起" : `约 ${seconds} 秒,边听边看`}</small>
+          <strong>{state === "playing" ? "正在讲解" : state === "loading" ? "正在加载" : state === "paused" ? "已暂停" : ready ? "听导游讲" : "导游讲解词"}</strong>
+          <small>{state === "failed" ? "没能加载声音,检查网络后再点一次" : active ? "点文字可以从那一句听起" : ready ? `约 ${Math.round(seconds / 5) * 5} 秒,边听边看` : "这件还没有录音,可以先看文字"}</small>
         </div>
         {!active && <button className="plain" aria-expanded={open} onClick={() => setShown(!shown)}>{open ? "收起" : "看文字"}</button>}
       </div>

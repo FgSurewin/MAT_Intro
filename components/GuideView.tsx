@@ -19,7 +19,8 @@ export default function GuideView({ w }: { w: WorkGuide }) {
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const visited = useIdSet("met.visited");
   const saved = useIdSet("met.saved");
-  const speech = useSpeech(w.script);
+  const speech = useSpeech(w);
+  const speaking = speech.state === "playing" || speech.state === "loading";
 
   // The action bar steps aside while reading on, and returns on scrolling back or at the end.
   const [dock, setDock] = useState(true);
@@ -58,8 +59,8 @@ export default function GuideView({ w }: { w: WorkGuide }) {
             <button className="pill glass only-big" onClick={() => open("3d")}>3D</button>
             <button className="pill glass" onClick={() => open("zoom")}>全屏</button>
           </div>
-          {w.script && (
-            <button className="round pin-play" aria-label={speech.state === "playing" ? "暂停讲解" : "播放讲解"} onClick={speech.toggle}><PlayIcon playing={speech.state === "playing"} /></button>
+          {speech.ready && (
+            <button className="round pin-play" aria-label={speaking ? "暂停讲解" : "播放讲解"} onClick={speech.toggle}><PlayIcon playing={speaking} /></button>
           )}
         </PinnedArt>
       ) : (

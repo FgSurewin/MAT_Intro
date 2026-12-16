@@ -1,81 +1,74 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import recordings from "./audio.json";
+import { printOf } from "./sentences";
 
-export type SpeechState = "idle" | "playing" | "paused" | "unavailable";
+export type SpeechState = "idle" | "loading" | "playing" | "paused" | "failed";
+type Recording = { print: string; seconds: number; starts: number[] }; // starts: when each sentence begins
 
-// Paragraphs of sentences, numbered through the whole text.
-export function sentencesOf(text: string) {
-  let n = 0;
-  return text.split(/\n\n+/).map((p) => (p.match(/[^。!?!?]+[。!?!?]*[”’」]*/gu) ?? [p]).map((s) => ({ n: n++, s })));
+// The recording for a work, if there is one made from exactly this script. See tools/tts.
+export function recordingOf(id: number, script: string | undefined): Recording | null {
+  const r = (recordings as Record<string, Recording>)[id];
+  return r && script && r.print === printOf(script) ? r : null;
 }
 
-const chinese = () => {
-  const all = window.speechSynthesis.getVoices();
-  const zh = all.filter((v) => /^(zh|cmn)/i.test(v.lang));
-  // Mandarin first, and a voice stored on the phone before one that needs the network.
-  const cn = zh.filter((v) => /^(zh|cmn)[-_](Hans[-_])?CN/i.test(v.lang));
-  const voice = cn.find((v) => v.localService) ?? cn[0] ?? zh[0];
-  return { voice, missing: all.length > 0 && !voice }; // an empty list only means it has not loaded yet
-};
-
-// Reads text aloud with the voice built into the phone. One sentence at a time: long texts get cut
-// off in some browsers, and pausing is unreliable, so pausing stops and remembers the sentence.
-export function useSpeech(text: string | undefined) {
-  const lines = useMemo(() => (text ? sentencesOf(text).flat().map((x) => x.s) : []), [text]);
+// Plays the recorded guide of a work and tells which sentence is being spoken.
+export function useSpeech(w: { id: number; title: string; img: string; script?: string }) {
+  const rec = recordingOf(w.id, w.script);
+  const audio = useRef<HTMLAudioElement | null>(null);
   const [state, setState] = useState<SpeechState>("idle");
   const [at, setAt] = useState(0);
-  const run = useRef(0); // a newer run makes callbacks of older sentences harmless
-  const keep = useRef<SpeechSynthesisUtterance | null>(null); // some browsers drop the callbacks otherwise
-
-  const stop = useCallback(() => {
-    run.current++;
-    const synth = window.speechSynthesis;
-    if (synth && (synth.speaking || synth.pending)) synth.cancel();
-  }, []);
-
-  const play = useCallback((from: number) => {
-    const synth = window.speechSynthesis;
-    if (!synth || !lines.length || chinese().missing) return setState("unavailable");
-    stop();
-    const mine = run.current;
-    const say = (i: number) => {
-      if (mine !== run.current) return;
-      if (i >= lines.length) {
-        setAt(0);
-        return setState("idle");
-      }
-      setAt(i);
-      const u = new SpeechSynthesisUtterance(lines[i]);
-      u.lang = "zh-CN";
-      const { voice } = chinese();
-      if (voice) u.voice = voice;
-      u.rate = 0.95;
-      u.onend = () => say(i + 1);
-      u.onerror = () => {
-        if (mine === run.current) setState("unavailable");
-      };
-      keep.current = u;
-      synth.speak(u);
-    };
-    setState("playing");
-    say(from);
-  }, [lines, stop]);
-
-  const toggle = useCallback(() => {
-    if (state === "playing") {
-      stop();
-      setState("paused");
-    } else play(state === "paused" ? at : 0);
-  }, [state, at, play, stop]);
+  const src = rec ? `/audio/${w.id}.mp3?v=${rec.print}` : null;
 
   useEffect(() => {
-    window.speechSynthesis?.getVoices(); // starts loading the list
-    window.addEventListener("pagehide", stop);
+    if (!src || !rec) return;
+    const a = new Audio();
+    a.preload = "none"; // museum data plans: fetch only when someone presses play
+    a.src = src;
+    audio.current = a;
+    const where = () => setAt(Math.max(0, rec.starts.findLastIndex((t) => t <= a.currentTime + 0.05)));
+    const on: [string, () => void][] = [
+      ["playing", () => setState("playing")],
+      ["waiting", () => setState("loading")],
+      ["pause", () => setState((s) => (a.ended || s === "failed" ? s : "paused"))],
+      ["timeupdate", where],
+      ["seeked", where],
+      ["ended", () => { a.currentTime = 0; setState("idle"); setAt(0); }],
+      ["error", () => setState("failed")],
+    ];
+    on.forEach(([k, f]) => a.addEventListener(k, f));
     return () => {
-      window.removeEventListener("pagehide", stop);
-      stop();
+      on.forEach(([k, f]) => a.removeEventListener(k, f));
+      a.pause();
+      a.removeAttribute("src");
+      a.load();
+      audio.current = null;
     };
-  }, [stop]);
+  }, [src, rec]);
 
-  return { state, at, toggle, play };
+  const start = useCallback(() => {
+    const a = audio.current;
+    if (!a) return;
+    if (a.error) a.load(); // try again after a dropped connection
+    setState("loading");
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: w.title, artist: "大都会博物馆导览", artwork: w.img ? [{ src: w.img }] : [] });
+    }
+    a.play().catch((e: DOMException) => {
+      if (e.name !== "AbortError") setState("failed");
+    });
+  }, [w.title, w.img]);
+
+  const toggle = useCallback(() => {
+    if (state === "playing" || state === "loading") audio.current?.pause();
+    else start();
+  }, [state, start]);
+
+  const play = useCallback((sentence: number) => {
+    if (!audio.current || !rec) return;
+    audio.current.currentTime = rec.starts[sentence] ?? 0;
+    start();
+  }, [rec, start]);
+
+  return { ready: !!rec, seconds: rec?.seconds ?? 0, state, at, toggle, play };
 }
