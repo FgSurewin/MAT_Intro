@@ -14,26 +14,27 @@ export function PlayIcon({ playing }: { playing: boolean }) {
 }
 
 // The spoken guide: a play button, and the words with the current sentence lit up.
-export default function Narration({ text, speech }: { text: string; speech: Speech }) {
+// full: the words are always shown. labels: a heading for some of the paragraphs.
+export default function Narration({ text, speech, full = false, labels }: { text: string; speech: Speech; full?: boolean; labels?: (string | undefined)[] }) {
   const { ready, seconds, state, at, toggle, play } = speech;
   const [shown, setShown] = useState(false);
   const on = state === "playing" || state === "loading";
   const active = on || state === "paused";
-  const open = shown || active;
+  const open = full || shown || active;
   return (
-    <div className="narr">
-      <div className="narr-row">
+    <div className={`narr ${full ? "full" : ""}`}>
+      {(ready || !full) && <div className="narr-row">
         {ready && <button className="narr-play" aria-label={on ? "暂停讲解" : "播放讲解"} onClick={toggle}><PlayIcon playing={on} /></button>}
         <div>
           <strong>{state === "playing" ? "正在讲解" : state === "loading" ? "正在加载" : state === "paused" ? "已暂停" : ready ? "听导游讲" : "导游讲解词"}</strong>
-          <small>{state === "failed" ? "没能加载声音,检查网络后再点一次" : active ? "点文字可以从那一句听起" : ready ? `约 ${Math.round(seconds / 5) * 5} 秒,边听边看` : "这件还没有录音,可以先看文字"}</small>
+          <small>{state === "failed" ? "没能加载声音,检查网络后再点一次" : active ? "点文字可以从那一句听起" : ready ? `约 ${Math.round(seconds / 5) * 5} 秒,边听边看` : "还没有录音,可以先看文字"}</small>
         </div>
-        {!active && <button className="plain" aria-expanded={open} onClick={() => setShown(!shown)}>{open ? "收起" : "看文字"}</button>}
-      </div>
+        {!active && !full && <button className="plain" aria-expanded={open} onClick={() => setShown(!shown)}>{open ? "收起" : "看文字"}</button>}
+      </div>}
       {open && (
         <div className="narr-text">
           {sentencesOf(text).map((p, i) => (
-            <p key={i}>{p.map(({ n, s }) => <span key={n} className={active && n === at ? "now" : ""} onClick={active ? () => play(n) : undefined}>{s}</span>)}</p>
+            <div key={i}>{labels?.[i] && <h2>{labels[i]}</h2>}<p>{p.map(({ n, s }) => <span key={n} className={active && n === at ? "now" : ""} onClick={active ? () => play(n) : undefined}>{s}</span>)}</p></div>
           ))}
         </div>
       )}

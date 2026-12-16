@@ -30,7 +30,7 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 .shell { max-width: var(--col); margin: 0 auto; min-height: 100dvh; padding-bottom: calc(var(--tabbar-h) + var(--bottom) + 20px); }
 .page { padding: calc(var(--top) + 24px) 16px 0; position: relative; }
 .page.with-back { padding-top: calc(var(--top) + 76px); }
-.page-title { font-size: 30px; font-weight: 700; line-height: 1.25; }
+.page-title { text-wrap: balance; font-size: 30px; font-weight: 700; line-height: 1.25; }
 .page-sub { color: var(--soft); font-size: 15px; margin: 6px 0 18px; }
 .sub { font-size: 20px; line-height: 1.4; margin: 24px 0 12px; }
 .sub-note { color: var(--soft); font-size: 14px; margin: -8px 0 14px; }
@@ -242,8 +242,12 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 .narr-row small { font-size: 14px; color: rgb(255 255 255 / 0.8); }
 .narr-play { width: 52px; height: 52px; flex: none; border-radius: 50%; background: #fff; color: var(--tint); display: grid; place-content: center; }
 .narr-text { margin-top: 12px; font-size: 17px; line-height: 1.9; }
-.narr-text p + p { margin-top: 10px; }
+.narr-text > div + div { margin-top: 10px; }
 .narr-text .now { background: #fff; color: var(--tint); box-shadow: 0 0 0 3px #fff; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.narr.full { background: none; padding: 0; }
+.narr.full .narr-text { margin-top: 16px; font-size: 18px; }
+.narr-text h2 { font: 700 20px/1.45 var(--serif); margin: 18px 0 6px; }
+.narr-text > div:first-child h2 { margin-top: 0; }
 .pin-play { position: absolute; left: 16px; bottom: 12px; background: rgb(0 0 0 / 0.62); }
 .work.has-art .prose .fold { scroll-margin-top: calc(var(--pin) + 56px); }
 .prose .fold { padding: 0; border-bottom: 1px solid var(--line); }
@@ -373,3 +377,49 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 .scan-rest strong { display: block; font-size: 15px; line-height: 1.45; margin-top: 6px; }
 .scan-go { display: flex; gap: 10px; margin-top: 20px; }
 .scan .note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Guided routes ---------- */
+.tours { padding: 28px 20px 0; display: grid; gap: 12px; }
+.tours h2 { font: 700 21px/1.4 var(--serif); }
+.tours a { border-radius: 14px; overflow: hidden; padding-bottom: 14px; display: grid; gap: 2px; }
+.tours-pics { display: flex; height: 104px; margin-bottom: 10px; }
+.tours-pics img { flex: 1; width: 0; height: 100%; object-fit: cover; }
+.tours strong { font: 700 20px/1.4 var(--serif); padding: 0 16px; }
+.tours small { font-size: 14px; color: rgb(255 255 255 / 0.82); padding: 0 16px; }
+.tour .page-sub { margin-bottom: 0; }
+.tour-start { width: 100%; min-height: 52px; font-size: 17px; }
+.tour-left { text-align: center; font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+.tour-chapter { margin-top: 36px; }
+.tour-chapter h2 { font: 700 21px/1.4 var(--serif); }
+.tour-chapter > p { font-size: 14px; color: var(--soft); margin: 2px 0 0; }
+.tour-chapter ol { list-style: none; padding: 0; margin: 14px 0 0; }
+.tour-chapter li { position: relative; padding: 0 0 18px 24px; }
+.tour-chapter li::before { content: ""; position: absolute; left: 5px; top: 34px; bottom: -34px; width: 2px; background: rgb(255 255 255 / 0.2); }
+.tour-chapter li:last-child::before { display: none; }
+.tour-chapter li::after { content: ""; position: absolute; left: 0; top: 28px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: var(--bg); box-sizing: border-box; }
+.tour-chapter li.done::after { background: #fff; }
+.tour-chapter li a { display: grid; grid-template-columns: 68px 1fr; gap: 14px; align-items: center; }
+.tour-chapter li img, .tour-chapter li i { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; }
+.tour-chapter li span { display: grid; line-height: 1.45; }
+.tour-chapter li strong { font-size: 17px; }
+.tour-chapter li small { font-size: 14px; color: var(--soft); }
+.tour-bar { display: flex; gap: 4px; }
+.tour-bar i { flex: 1; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.22); }
+.tour-bar .past { background: rgb(255 255 255 / 0.6); }
+.tour-bar .now { background: #fff; }
+.tour-where { margin: 12px 0 4px; font-size: 15px; color: rgb(255 255 255 / 0.82); }
+.tour-date { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: rgb(255 255 255 / 0.82); }
+.tour-more { width: 100%; }
+.tour-next { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.tour-next > h2 { font: 700 22px/1.4 var(--serif); }
+.tour-next h3 { font-size: 18px; margin: 20px 0 0; }
+.tour-next .narr { margin-top: 8px; }
+.tour-next .narr-text { font-size: 17px; }
+.tour-take { padding-left: 1.4em; margin: 10px 0 20px; line-height: 1.7; }
+.tour-take li + li { margin-top: 8px; }
+.tour-then { display: flex; gap: 14px; align-items: center; margin: 4px 0 18px; }
+.tour-then img { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; }
+.tour-then span { display: grid; line-height: 1.5; }
+.tour-then strong { font-size: 18px; }
+.tour-then small { font-size: 15px; color: rgb(255 255 255 / 0.82); }
+.tour-next > .pill { width: 100%; min-height: 52px; font-size: 17px; }

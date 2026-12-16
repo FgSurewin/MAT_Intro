@@ -1,14 +1,21 @@
-// Prints every work that has a spoken script as JSON, split into sentences exactly as the app does.
+// Prints every spoken text (works and routes) as JSON, split into sentences exactly as the app does.
 import { readdirSync } from "node:fs";
 import { sentencesOf, printOf } from "../../lib/sentences.ts";
+import { spokenParts } from "../../lib/tour.ts";
 
 const dir = new URL("../../data/works/", import.meta.url);
 const out = new Map();
+const add = (id, title, text) => out.set(id, { id, title, print: printOf(text), paragraphs: sentencesOf(text).map((p) => p.map((x) => x.s)) });
 for (const f of readdirSync(dir)) {
   if (f === "index.ts" || !f.endsWith(".ts")) continue;
   const all = Object.values(await import(new URL(f, dir).href)).flat();
   for (const w of all) {
-    if (w?.id && w.script) out.set(w.id, { id: w.id, title: w.title, print: printOf(w.script), paragraphs: sentencesOf(w.script).map((p) => p.map((x) => x.s)) });
+    if (w?.id && w.script) add(String(w.id), w.title, w.script);
   }
+}
+const routes = new URL("../../data/routes/", import.meta.url);
+for (const f of readdirSync(routes)) {
+  if (f === "index.ts" || !f.endsWith(".ts")) continue;
+  for (const r of Object.values(await import(new URL(f, routes).href))) if (r?.chapters) for (const p of spokenParts(r)) add(p.key, r.title, p.text);
 }
 console.log(JSON.stringify([...out.values()]));

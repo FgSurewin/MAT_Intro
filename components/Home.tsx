@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { WorkGuide } from "@/data/types";
+import { ROUTES } from "@/data/routes";
 import { ALL_WORKS, CHINA_WORKS, WORKS_BY_ID } from "@/data/works";
 import { fullSize, HERO_IDS, posOf, tintOf } from "@/lib/artmeta";
 import { zoneForGallery, floorLabel } from "@/lib/galleries";
 import { MUST_ROUTE } from "@/lib/route";
 import { useIdSet } from "@/lib/store";
+import { stopsOf } from "@/lib/tour";
 import { shortTitle } from "@/lib/text";
 import { presetWorks } from "@/lib/worksview";
 
@@ -74,6 +76,22 @@ export default function Home() {
           })}
         </Strip>
       )}
+
+      <section className="tours">
+        <h2>跟着导游走</h2>
+        {ROUTES.map((r) => {
+          const stops = stopsOf(r);
+          const pics = stops.map((s) => WORKS_BY_ID.get(s.workId ?? 0)).filter((w) => w?.img).slice(0, 5);
+          return (
+            <Link key={r.id} href={`/tour/${r.id}`} style={{ background: tintOf(stops.find((s) => s.workId === 39666 || s.workId === 437881)?.workId ?? 0) }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <span className="tours-pics">{pics.map((w) => <img key={w!.id} src={w!.img} alt="" loading="lazy" style={{ objectPosition: posOf(w!.id) }} />)}</span>
+              <strong>{r.title}</strong>
+              <small>{stops.length} 站,约 {r.minutes} 分钟</small>
+            </Link>
+          );
+        })}
+      </section>
 
       <nav className="starts" aria-label="开始逛">
         <Link href="/map" className="start wide" style={{ background: tintOf(449537) }}>

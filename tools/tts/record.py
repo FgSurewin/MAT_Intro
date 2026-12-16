@@ -1,7 +1,7 @@
-"""Records the spoken guide of every work that has a script, and tells the app when each sentence starts.
+"""Records every spoken text (works and routes), and tells the app when each sentence starts.
 
     .venv/Scripts/python record.py            # new and changed scripts only
-    .venv/Scripts/python record.py 39666      # these works, again
+    .venv/Scripts/python record.py 39666 china-history-3   # these, again
     .venv/Scripts/python record.py --check    # list what is missing, record nothing
 
 Writes public/audio/<id>.mp3 and lib/audio.json.
@@ -90,15 +90,15 @@ def record(work):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("ids", nargs="*", type=int)
+    ap.add_argument("ids", nargs="*")
     ap.add_argument("--check", action="store_true")
     o = ap.parse_args()
     AUDIO.mkdir(parents=True, exist_ok=True)
     index = json.loads(INDEX.read_text("utf8")) if INDEX.exists() else {}
     works = scripts()
     todo = [w for w in works if (w["id"] in o.ids if o.ids else
-            index.get(str(w["id"]), {}).get("print") != w["print"] or not (AUDIO / f"{w['id']}.mp3").exists())]
-    print(f"{len(works)} works have a script, {len(todo)} to record")
+            index.get(w["id"], {}).get("print") != w["print"] or not (AUDIO / f"{w['id']}.mp3").exists())]
+    print(f"{len(works)} texts to speak, {len(todo)} to record")
     for w in todo:
         if o.check:
             print(" ", w["id"], w["title"])
@@ -106,8 +106,8 @@ def main():
         t0 = time.time()
         a, sr, starts, ok = record(w)
         save_mp3(AUDIO / f"{w['id']}.mp3", a, sr)
-        index[str(w["id"])] = {"print": w["print"], "seconds": round(len(a) / sr, 1), "starts": starts}
-        INDEX.write_text(json.dumps(dict(sorted(index.items(), key=lambda x: int(x[0]))), separators=(",", ":")).replace('},"', '},\n"') + "\n", "utf8")
+        index[w["id"]] = {"print": w["print"], "seconds": round(len(a) / sr, 1), "starts": starts}
+        INDEX.write_text(json.dumps(dict(sorted(index.items(), key=lambda x: [t.zfill(9) for t in x[0].split("-")])), separators=(",", ":")).replace('},"', '},\n"') + "\n", "utf8")
         print(f"{w['id']} {w['title']}: {len(a) / sr:.0f}s, matched {ok:.0%}, took {time.time() - t0:.0f}s", flush=True)
 
 

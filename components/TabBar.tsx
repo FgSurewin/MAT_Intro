@@ -12,7 +12,8 @@ const TABS = [
 
 export default function TabBar() {
   const path = usePathname();
-  if (path.startsWith("/object/")) return null; // the work page has its own action bar
+  // Work pages and route stops have their own way on and back.
+  if (path.startsWith("/object/") || /^\/tour\/[^/]+\/./.test(path)) return null;
   return (
     <nav className="tabbar">
       <div className="tabbar-inner">

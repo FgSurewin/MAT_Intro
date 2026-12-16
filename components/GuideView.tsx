@@ -19,7 +19,7 @@ export default function GuideView({ w }: { w: WorkGuide }) {
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const visited = useIdSet("met.visited");
   const saved = useIdSet("met.saved");
-  const speech = useSpeech(w);
+  const speech = useSpeech({ key: String(w.id), title: w.title, img: w.img, text: w.script });
   const speaking = speech.state === "playing" || speech.state === "loading";
 
   // The action bar steps aside while reading on, and returns on scrolling back or at the end.

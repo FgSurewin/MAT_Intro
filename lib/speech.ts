@@ -6,19 +6,21 @@ import { printOf } from "./sentences";
 export type SpeechState = "idle" | "loading" | "playing" | "paused" | "failed";
 type Recording = { print: string; seconds: number; starts: number[] }; // starts: when each sentence begins
 
-// The recording for a work, if there is one made from exactly this script. See tools/tts.
-export function recordingOf(id: number, script: string | undefined): Recording | null {
-  const r = (recordings as Record<string, Recording>)[id];
-  return r && script && r.print === printOf(script) ? r : null;
+// The recording with this key, if there is one made from exactly this text. See tools/tts.
+export function recordingOf(key: string, text: string | undefined): Recording | null {
+  const r = (recordings as Record<string, Recording>)[key];
+  return r && text && r.print === printOf(text) ? r : null;
 }
 
-// Plays the recorded guide of a work and tells which sentence is being spoken.
-export function useSpeech(w: { id: number; title: string; img: string; script?: string }) {
-  const rec = recordingOf(w.id, w.script);
+let current: HTMLAudioElement | null = null; // only one voice at a time
+
+// Plays a recorded text and tells which sentence is being spoken. A work's key is its id; for routes see lib/tour.ts.
+export function useSpeech(w: { key: string; title: string; img?: string; text?: string }) {
+  const rec = recordingOf(w.key, w.text);
   const audio = useRef<HTMLAudioElement | null>(null);
   const [state, setState] = useState<SpeechState>("idle");
   const [at, setAt] = useState(0);
-  const src = rec ? `/audio/${w.id}.mp3?v=${rec.print}` : null;
+  const src = rec ? `/audio/${w.key}.mp3?v=${rec.print}` : null;
 
   useEffect(() => {
     if (!src || !rec) return;
@@ -50,6 +52,8 @@ export function useSpeech(w: { id: number; title: string; img: string; script?: 
     const a = audio.current;
     if (!a) return;
     if (a.error) a.load(); // try again after a dropped connection
+    if (current !== a) current?.pause();
+    current = a;
     setState("loading");
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: w.title, artist: "大都会博物馆导览", artwork: w.img ? [{ src: w.img }] : [] });
