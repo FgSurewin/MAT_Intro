@@ -38,6 +38,9 @@ export type WorkGuide = {
   expertEye?: Point[]; // 行家怎么看: 鉴定/辨识要点 (瓷器看发色釉面款识, 画作看手笔), 3–4 条
   trivia?: string[]; // 冷知识与常见误解: 1–3 条
   familiar?: string; // 和你熟悉的连起来: 联系中国观众熟悉的博物馆、文物、历史或日常 (1 段)
+  // v4, paintings only (category "绘画"): how to appreciate it. When present, the UI shows this
+  // and hides use / price / precious / collectors / siblings / terms / expertEye / trivia / familiar.
+  appreciation?: Appreciation;
 };
 
 export type Point = { title: string; text: string };
@@ -46,6 +49,17 @@ export type PriceInfo = {
   summary: string; // 一句话结论, 例如 “无价, 但同类拍卖价约 2000 万美元”
   comps: { label: string; amount: string; url: string }[]; // 有据可查的参考价 (拍卖成交 / 估价 / 博物馆购入价)
   note?: string; // 说明: 博物馆藏品不出售、汇率、估价与成交的区别等
+};
+
+export type Appreciation = {
+  firstLook: string; // 先感受 30 秒
+  message: string; // 画家想说什么 (artist's own words first, then mainstream reading)
+  howItSays: Point[]; // 他是怎么"说"出来的: 构图 / 光 / 色彩 / 笔触 ...
+  details: { detail: string; meaning: string }[]; // 细节里的意思
+  context: string; // 画这幅画时的他
+  readings: Point[]; // 不同的读法
+  questions: string[]; // 问问自己
+  compare: string; // 对照着看
 };
 
 // ---- Guided routes (data/routes) ----
