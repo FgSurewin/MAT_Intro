@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
+import { useEffect } from "react";
 import { ROUTES_BY_ID } from "@/data/routes";
 import { WORKS_BY_ID } from "@/data/works";
 import { posOf, tintOf } from "@/lib/artmeta";
 import { useSpeech } from "@/lib/speech";
 import { useIdSet } from "@/lib/store";
-import { audioKey, stopsOf } from "@/lib/tour";
+import { audioKey, opened, stopsOf } from "@/lib/tour";
 import { shortTitle } from "@/lib/text";
 import BackButton from "./BackButton";
 import Narration from "./Narration";
@@ -15,6 +16,7 @@ export default function TourOverview({ id }: { id: string }) {
   const stops = stopsOf(route);
   const done = useIdSet(`met.tour.${id}`);
   const speech = useSpeech({ key: audioKey(route, "intro"), title: route.title, text: route.intro });
+  useEffect(() => { opened.route = id; }, [id]);
   const next = stops.find((s) => s.n > Math.max(0, ...done.ids)) ?? stops[0];
   const finished = done.ids.length > 0 && next === stops[0];
   const started = done.ids.length > 0 && !finished;

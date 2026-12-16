@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ALL_WORKS, CHINA_WORKS } from "@/data/works";
+import { ALL_WORKS, CHINA_WORKS, EGYPT_WORKS, GREEK_ROMAN_WORKS } from "@/data/works";
 import WorkTile, { tileRatio } from "./WorkTile";
 import { zoneForGallery } from "@/lib/galleries";
 import { MUST_ROUTE } from "@/lib/route";
@@ -22,6 +22,9 @@ export default function WorksList() {
       switch (f) {
         case "全部": return true;
         case "中国文物": return CHINA_WORKS.includes(w);
+        // By place, so the earlier Egyptian and Greek works are included too.
+        case "古埃及": return EGYPT_WORKS.includes(w) || z?.id === "f1-egypt" || z?.id === "f1-dendur";
+        case "希腊罗马": return GREEK_ROMAN_WORKS.includes(w) || z?.id === "f1-greek";
         case "必看": return w.mustSee;
         case "一层": return z?.floor === 1;
         case "二层": return z?.floor === 2;

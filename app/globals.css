@@ -381,11 +381,11 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 /* ---------- Guided routes ---------- */
 .tours { padding: 28px 20px 0; display: grid; gap: 12px; }
 .tours h2 { font: 700 21px/1.4 var(--serif); }
-.tours a { border-radius: 14px; overflow: hidden; padding-bottom: 14px; display: grid; gap: 2px; }
-.tours-pics { display: flex; height: 104px; margin-bottom: 10px; }
-.tours-pics img { flex: 1; width: 0; height: 100%; object-fit: cover; }
-.tours strong { font: 700 20px/1.4 var(--serif); padding: 0 16px; }
-.tours small { font-size: 14px; color: rgb(255 255 255 / 0.82); padding: 0 16px; }
+.tours a { position: relative; border-radius: 14px; overflow: hidden; display: grid; align-items: center; min-height: 112px; padding: 0 14px 0 128px; }
+.tours img { position: absolute; inset: 0 auto 0 0; width: 112px; height: 100%; object-fit: cover; }
+.tours a > span { display: grid; gap: 4px; padding: 12px 0; }
+.tours strong { font: 700 19px/1.4 var(--serif); text-wrap: balance; }
+.tours small { font-size: 14px; color: rgb(255 255 255 / 0.82); }
 .tour .page-sub { margin-bottom: 0; }
 .tour-start { width: 100%; min-height: 52px; font-size: 17px; }
 .tour-left { text-align: center; font-size: 14px; color: var(--soft); margin: 10px 0 0; }

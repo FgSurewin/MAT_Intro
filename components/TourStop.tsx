@@ -7,7 +7,7 @@ import { tintOf } from "@/lib/artmeta";
 import { floorLabel, zoneForGallery } from "@/lib/galleries";
 import { useSpeech } from "@/lib/speech";
 import { useIdSet } from "@/lib/store";
-import { audioKey, stopsOf, talkOf } from "@/lib/tour";
+import { audioKey, opened, stopsOf, talkOf } from "@/lib/tour";
 import { shortTitle } from "@/lib/text";
 import BackButton from "./BackButton";
 import Narration, { PlayIcon } from "./Narration";
@@ -40,7 +40,8 @@ export default function TourStop({ id, n }: { id: string; n: number }) {
     done.add(n);
     if (w) visited.add(w.id);
     if (after) router.replace(`/tour/${id}/${n + 1}`);
-    else router.back();
+    else if (opened.route === id) router.back();
+    else router.replace(`/tour/${id}`);
   };
 
   return (

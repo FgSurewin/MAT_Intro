@@ -11,16 +11,19 @@ import { MUST_ROUTE } from "@/lib/route";
 import { useIdSet } from "@/lib/store";
 import { stopsOf } from "@/lib/tour";
 import { shortTitle } from "@/lib/text";
-import { presetWorks } from "@/lib/worksview";
+import { presetWorks, type WorksFilter } from "@/lib/worksview";
 
 const PICKS = HERO_IDS.map((id) => WORKS_BY_ID.get(id)).filter((w) => w !== undefined);
 const inZones = (...ids: string[]) => ALL_WORKS.filter((w) => w.img && ids.includes(zoneForGallery(w.gallery)?.id ?? ""));
-const ROWS: { title: string; works: WorkGuide[] }[] = [
-  { title: "中国文物", works: CHINA_WORKS },
+const ROWS: { title: string; works: WorkGuide[]; filter?: WorksFilter }[] = [
+  { title: "中国文物", works: CHINA_WORKS, filter: "中国文物" },
   { title: "从梵高到莫奈", works: inZones("f2-euro19") },
   { title: "欧洲古典绘画", works: inZones("f2-europaint") },
-  { title: "古埃及", works: inZones("f1-egypt", "f1-dendur") },
+  { title: "古埃及", works: inZones("f1-egypt", "f1-dendur"), filter: "古埃及" },
+  { title: "古希腊与古罗马", works: inZones("f1-greek"), filter: "希腊罗马" },
 ];
+// The picture that stands for each route.
+const COVERS: Record<string, number> = { "china-history": 39666, "learn-to-look": 437881, "egypt-3000": 544442, "greek-roman": 248902 };
 const minutes = (list: WorkGuide[]) => list.reduce((s, w) => s + w.minutes, 0);
 
 // Days since 1970 in the visitor's own time zone; unknown while rendering on the server.
@@ -81,13 +84,15 @@ export default function Home() {
         <h2>跟着导游走</h2>
         {ROUTES.map((r) => {
           const stops = stopsOf(r);
-          const pics = stops.map((s) => WORKS_BY_ID.get(s.workId ?? 0)).filter((w) => w?.img).slice(0, 5);
+          const cover = WORKS_BY_ID.get(COVERS[r.id]) ?? WORKS_BY_ID.get(stops.find((s) => s.workId)?.workId ?? 0);
           return (
-            <Link key={r.id} href={`/tour/${r.id}`} style={{ background: tintOf(stops.find((s) => s.workId === 39666 || s.workId === 437881)?.workId ?? 0) }}>
+            <Link key={r.id} href={`/tour/${r.id}`} style={{ background: tintOf(cover?.id ?? 0) }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <span className="tours-pics">{pics.map((w) => <img key={w!.id} src={w!.img} alt="" loading="lazy" style={{ objectPosition: posOf(w!.id) }} />)}</span>
-              <strong>{r.title}</strong>
-              <small>{stops.length} 站,约 {r.minutes} 分钟</small>
+              {cover?.img && <img src={cover.img} alt="" loading="lazy" style={{ objectPosition: posOf(cover.id) }} />}
+              <span>
+                <strong>{r.title}</strong>
+                <small>{stops.length} 站,约 {r.minutes} 分钟</small>
+              </span>
             </Link>
           );
         })}
@@ -111,7 +116,7 @@ export default function Home() {
 
       {mine.length > 0 && <Row title="我的收藏" works={mine} onAll={() => presetWorks("收藏")} />}
       {ROWS.map((r) => (
-        <Row key={r.title} {...r} onAll={r.title === "中国文物" ? () => presetWorks("中国文物") : undefined} />
+        <Row key={r.title} title={r.title} works={r.works} onAll={r.filter && (() => presetWorks(r.filter!))} />
       ))}
     </main>
   );

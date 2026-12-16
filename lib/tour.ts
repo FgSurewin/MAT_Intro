@@ -19,6 +19,9 @@ export function talkOf(s: Stop) {
   return { text: parts.map((p) => p.text).join("\n\n"), labels: parts.map((p) => p.label) };
 }
 
+// Which route overview the visitor came through, if any: the last stop then goes back to it.
+export const opened = { route: "" };
+
 export const audioKey = (route: Route, part: number | "intro" | "outro", next = false) => `${route.id}-${part}${next ? "-next" : ""}`;
 
 // Everything in a route that gets recorded.

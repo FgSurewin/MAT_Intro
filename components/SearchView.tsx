@@ -126,7 +126,7 @@ export default function SearchView() {
         </>
       )}
       {loading && !ids && <div className="empty">搜索中…</div>}
-      {!q && !ids && <div className="empty">可以用中文搜 60 件精选(比如“梵高”“佛”),<br />用英文搜大都会全部藏品。</div>}
+      {!q && !ids && <div className="empty">可以用中文搜 {ALL_WORKS.length} 件精选(比如“梵高”“佛”),<br />用英文搜大都会全部藏品。</div>}
     </div>
   );
 }

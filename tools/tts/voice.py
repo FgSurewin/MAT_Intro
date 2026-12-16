@@ -15,6 +15,7 @@ def say(text, seed):
     """Returns (mono float32 samples, sample rate)."""
     global _model
     import torch
+    text = text.replace("〇", "零")
     torch.manual_seed(seed)
     if VOICE.startswith("vox_"):
         if _model is None:
