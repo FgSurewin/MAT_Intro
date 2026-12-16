@@ -62,3 +62,38 @@
 - 一般知识:故宫大禹治水图玉山(乾隆、五吨多)、会昌九老图玉山;乾隆平定新疆;翡翠清中后期大量输入;1776、大卫《苏格拉底之死》1787。
 - price:苏富比 2019 “大都会藏中国艺术”专场等玉山子拍品页因配额未能打开,comps 为空。
 - 追加 price comp:https://www.sothebys.com/en/auctions/ecatalogue/2019/chinese-art-from-the-metropolitan-museum-of-art-n10112/lot.9.html (乾隆碧玉山水山子,长 11.4 cm,估价 US$15,000–25,000,成交价需登录未核实;来源 Irving 夫妇旧藏,由大都会经苏富比出售;页面同时给出 Florence 1920–2018、Herbert 1917–2016)。
+
+## 第二轮核对
+
+条件说明:本轮开始后不久 WebFetch 配额(全体共用)即告耗尽,只成功打开 1 个页面(大都会 53128);WebSearch 只返回标题与链接、不带摘要,且在约 25 次搜索后整轮配额也用完。因此“确认”多数只能依据搜索结果标题,下表逐条注明依据强弱。无法确认的具体细节已删除或改写。
+
+### 已确认(有 URL)
+- 53128 原句“大都会把它归在雕塑类”:大都会页面 Classification = “Sculpture”,已打开核实 → https://www.metmuseum.org/art/collection/search/53128 (credit line 同页:Rosenblum Family Collection, Gift of Anna Rosenblum Palmer, 2011)。
+- 44735 定窑碗 222.5 万美元:CSM 标题“$2.225 million” https://csmonitor.com/Business/Latest-News-Wires/2013/0319/3-bowl-worth-2-million-Tag-sale-find-goes-for-2.225-million ;第二来源 CNBC 标题“Garage-Sale Find Nets Buyer $2.22 Million at Sotheby's” https://www.cnbc.com/id/100572529 ;artdaily 标题“$3 tag sale find sells at Sotheby's for $2.23 million to … Giuseppe Eskenazi” https://artdaily.com/news/61421/images/close.gif ;CBS “1000-year-old Chinese bowl sells for over $2.22m” https://cbsnews.com/news/1000-year-old-chinese-bowl-sells-for-over-222m 。苏富比拍品页 https://www.sothebys.com/en/auctions/ecatalogue/2013/fine-chinese-ceramics-works-of-art-n09006/lot.75.html 在搜索“Ding tag sale bowl”时出现,但未能打开。“定窑”这一归属仍只来自广泛报道(标题未出现 Ding 字样),属弱确认。
+- 60980 Sackler 名称 2021 年撤下:大都会新闻稿 https://www.metmuseum.org/press/news/2021/the-met-and-sackler-families-announce-removal-of-the-family-name-in-dedicated-galleries ;NPR https://www.npr.org/2021/12/09/1062752439/the-met-will-strip-the-sackler-familys-name 。
+- 51050 龙泉青瓷烧制技艺 2009 年入选人类非遗代表作名录:https://ich.unesco.org/en/RL/traditional-firing-technology-of-longquan-celadon-00205 。
+- 51050 新安沉船出水大批龙泉青瓷(14 世纪):Korea Times “Longquan wares exude timeless glamour” https://www.koreatimes.co.kr/lifestyle/arts-theater/20110322/longquan-wares-exude-timeless-glamour ;SCMP “Celadons from the Sinan ship” https://www.scmp.com/news/asia/east-asia/article/3014381/priceless-14-century-chinese-treasure-seized-south-korea-after (标题级)。
+- 51050 Fletcher Fund 来自 Isaac D. Fletcher:https://en.wikipedia.org/wiki/Isaac_Dudley_Fletcher (标题级)。
+- 51050 马蝗绊:搜索“馬蝗絆 東京国立博物館 青磁茶碗”返回日本文化遗产在线条目 https://online.bunka.go.jp/heritages/detail/514715 及 https://intojapanwaraku.com/rock/culture-rock/245410/ (标题级,未打开)。锔钉故事正文已写作“相传”。弱确认,建议有配额时再开页核对馆藏地。
+- 53128 Richard Rosenblum 为艺术家、其赏石收藏图录名 Worlds Within Worlds:https://www.mullenbooks.com/pages/books/17715/robert-d-mowry/worlds-within-worlds-the-richard-rosenblum-collection-of-chinese-scholars-rocks ;雕塑作品 https://thetrustees.org/content/venusvine/ (标题级)。
+- 53128 波士顿美术馆藏太湖石:https://www.mfa.org/article/2020/taihu-rock (标题)。
+- 44735 定窑孩儿枕:https://artsandculture.google.com/asset/white-glazed-boy-shaped-pillow-ding-ware/gAGgvL_eTR4wRA (标题级)。
+
+### 修改
+- 60980 collectors:“2021 年才改名”→“2021 年大都会宣布去掉了这个名字”(实际是撤下萨克勒名称,而非改成别名)。
+- 53128 collectors / people / precious:不再断言“这批收藏源头是 Richard Rosenblum”。改为:大都会未介绍该家族;另提一句美国最有名的赏石藏家之一 Richard Rosenblum 及其图录,并明说大都会未说明两者关系。precious“名家旧藏/以赏石闻名”改为“来历清楚的捐赠”。
+
+### 删除
+- 42720 siblings:大足石刻有泗州大圣龛像(搜索无可用结果)、“寺院佛塔遍布江淮江南东南沿海”;改为大都会可证的“宋代受崇奉、造像罕见”。
+- 42720 people:《宋高僧传》记唐中宗请入长安、卒于长安、归葬泗州建塔(搜索仅得书名/卷目,未能读到原文)。
+- 42720 familiar:明清泗州城遗址在江苏盱眙(未能确认)。注:script 中“古泗州城被洪水吞没、沉入洪泽湖底”与原有 story 字段一致,保留;本轮也未能打开来源复核,如需严格可一并删去。
+- 60980 use / siblings:永乐赠日本足利将军成批剔红(搜索仅见《善隣国宝記》译文的论文标题 https://muse.jhu.edu/article/220971 ,未读到漆器内容)。siblings 改为“日本也收藏着不少宋元明时期的中国漆器”,依据澎湃“日本藏中国宋元明漆器之美” https://m.thepaper.cn/detail/31712243 (标题)。
+- 53128 siblings:哈佛大学艺术博物馆藏赏石(未确认)。
+
+### 未动、仍为百科常识级(本轮未能逐条打开)
+- 世界史年份:苏轼 1037–1101、1096 十字军、1066 诺曼征服、1215 大宪章、1271 马可·波罗、1279 南宋亡、郑和 1405、紫禁城 1420、布鲁内莱斯基穹顶 1420、1449 土木堡、1453、古腾堡圣经 1450 年代、1644、牛顿 1687、1776、凡尔赛。
+- 典籍:沈括《梦溪笔谈》记毕昇活字;叶寘“有芒不堪用”(正文已注明学界有讨论;搜索该原句返回爱知县陶瓷美术馆等研究 PDF,未打开);《宋史·米芾传》拜石呼兄;白居易《太湖石记》与牛僧孺;《水浒传》杨志与花石纲;文震亨《长物志》水石;李清照《醉花阴》。
+- 工艺/鉴定常识:定窑泪痕与覆烧芒口、龙泉朱红足、宣德磨改永乐款、明初剔红黄漆地、张成杨茂、砂眼、蛤蜊光、硬彩软彩、翡翠清中后期输入、大禹治水图玉山(乾隆、五吨多)、会昌九老图玉山。
+- 其他:Herbert Irving 为 Sysco 联合创办人;Vincent Astor Foundation 资助明轩;Altman 与 B. Altman 百货;康熙六次南巡;2013 曹庄隋炀帝墓;2014 大运河申遗;北京雕漆、景泰蓝为国家级非遗。
+- 843765 本件 2013 年邦瀚斯 lot 8103 成交价:两次搜索未找到拍品页,正文维持“未能核实”。
+- 永乐雕漆拍卖纪录:SCMP “Lacquer box sells for record $12 million” https://www.scmp.com/article/345712/lacquer-box-sells-record-12-million 只见标题,无法确认是哪件、何种货币,继续不用。

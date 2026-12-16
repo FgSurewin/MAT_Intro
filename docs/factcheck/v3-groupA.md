@@ -81,3 +81,47 @@
 
 ## nearby 选择
 - 埃及组(100/111/115/131)互相推荐。库罗斯(154)↔ 伊迪娅面具(342,洛克菲勒翼紧邻希腊罗马展区)与 204758(548)。两套盔甲(371/374)互推并加 198556(501)。庭院(534)与书房(501)互推并加 204758/204812(548)。展厅相邻关系按编号与楼层推断,未逐一核实平面图。
+
+## 第二轮核对
+
+条件说明:本轮 WebFetch 只成功 1 次(之后代理返回 "web-fetch budget exhausted"),WebSearch 在约 25 次后也用尽共享额度("limit: 200 WebSearch calls shared by every agent")。搜索结果只返回标题和链接、没有摘要,所以下面的“确认”大多是标题级:页面标题直接点明了该事实,并且与常识一致。涉及数字的说法没有只靠标题来确认。
+
+### 已确认(→ 来源)
+- 547802 “给神庙上色”投影项目 → https://www.smithsonianmag.com/smart-news/digital-projections-show-the-vivid-colors-that-once-decorated-an-egyptian-temple-180958008/ ;https://www.metmuseum.org/perspectives/color-the-temple
+- 547802 德波神庙在马德里 → https://en.wikipedia.org/wiki/Temple_of_Debod ;https://www.madrid.es/UnidadesDescentralizadas/MuseosMunicipales/TemploDeDebod/Publicaciones/ficheros/FolletoTDebod-Ingles.pdf
+- 547802 塔菲斯神庙(莱顿) → https://en.wikipedia.com/wiki/Temple_of_Taffeh
+- 547802 埃莱西亚岩窟神庙在都灵埃及博物馆 → https://museoegizio.it/en/explore/news/the-ellesiya-rock-chapel-is-returned-to-the-community-november-20-2024 ;https://en.wikipedia.org/wiki/Temple_of_Ellesyia
+- 547802 张飞庙因三峡工程整体搬迁 → https://accscience.com/journal/JCAU/4/1/10.36922/jcau.v4i1.63 (The Relocation of General Zhang Fei's Temple);https://www.travelchinaguide.com/river/yangtze_attraction/zhangfeitemple.htm
+- 547802 白鹤梁水下博物馆 → https://www.news.cn/ci/20240513/d193006213e7485b8a5963ea40fd1288/c.html ;https://paper.people.com.cn/rmrbwap/html/2024-04/20/nw.D110000renmrb_20240420_1-07.htm
+- 543937 哈克尼斯继承标准石油财富、资助哈佛/耶鲁 → https://en.wikipedia.org/wiki/Edward_Harkness ;https://www.philanthropyroundtable.org/hall-of-fame/edward-harkness/ ;https://en.wikipedia.org/wiki/Residential_colleges_of_Yale_University
+- 543937 卢浮宫阿赫特霍特普马斯塔巴祭堂 → https://www.louvre.fr/en/explore/life-at-the-museum/a-step-up-for-the-louvre-s-mastaba-chapel
+- 543937 莱顿赫特普赫拉赫特祭堂 → https://wiki.riteme.site/wiki/File:Egyptian_offering_chapel_of_Hetepherakhty,_National_Museum_of_Antiquities,_Leiden,_1905.jpg ;https://nickyvandebeek.com/projects/hetepherakhty/
+- 543937 萨卡拉提伊墓、梅雷鲁卡墓 → https://en.wikipedia.org/wiki/Mastaba_of_Ti ;https://egymonuments.gov.eg/monuments/tomb-of-mereruka/
+- 543937 乌纳斯金字塔与金字塔铭文 → https://en.wikipedia.org/wiki/Pyramid_of_Unas
+- 543937 陶寺遗址(约公元前 2300 年前后,已用“大约在这前后”) → https://www.news.cn/politics/20250330/3d5312dca11e449caa8a600f9a2ffc15/c.html (标题级)
+- 198556 1874 年拆出、搬到弗拉斯卡蒂一座别墅、后被德国古董商买下运到威尼斯、1939 年大都会购得、马亚诺兄弟工坊在佛罗伦萨制作 → https://en.wikipedia.org/wiki/Studiolo_from_the_Ducal_Palace_in_Gubbio (本轮唯一一次成功抓取,已读正文)
+- 198556 英国国家美术馆藏《音乐》《修辞》两幅(为乌尔比诺公爵所作,出自古比奥书房的“七艺”系列) → https://www.nationalgallery.org.uk/paintings/justus-of-ghent-and-workshop-music ;https://www.nationalgallery.org.uk/paintings/justus-of-ghent-and-workshop-rhetoric ;https://courtauld.ac.uk/whats-on/the-studioli-in-urbino-and-gubbio-setting-the-stage-for-the-illustrious-men-the-montefeltro-and-the-liberal-arts/ (原文保留“一般认为”)
+- 198556 乌尔比诺书房名人肖像部分在卢浮宫 → https://projects.ieimedia.com/2015urbino/?p=2405 ;https://gndm.it/en/work-in-progress-the-studiolo-reopens-on-may-30/ (标题级)
+- 198556 费德里科比武失右眼、皮耶罗侧面像在乌菲齐 → https://en.wikipedia.org/wiki/Federico_da_Montefeltro ;https://www.mentalfloss.com/article/77617/15-facts-about-portraits-duke-and-duchess-urbino
+- 198556 帕齐阴谋密信破译、费德里科牵涉其中 → https://wesleyanargus.com/2004/03/26/simonetta-solves-centuries-old-medici-mystery/ ;https://penguinrandomhouse.com/books/167574/the-montefeltro-conspiracy-by-marcello-simonetta
+- 198556 倦勤斋通景画(错视画) → https://en.wikipedia.org/wiki/Juanqinzhai ;https://www.wmf.org/node/13957 (“竹篱、藤架”这一画面细节为标题级,未读正文)
+- 24671 故宫藏乾隆大阅甲 → https://artsandculture.google.com/story/a-closer-look-at-the-qing-emperor-s-grand-inspection-armor-the-palace-museum/fQVRf_mZAOWaIQ?hl=en
+
+### 修改
+- 23939 递藏:删去“一般认为它在此后很长时间里留在克利福德家族的后人手中,后来才流出英国”(无法确认);改为“它在 1932 年之前经过了哪些人手,大都会公开页面没有列出,这里不作猜测。”
+- 198556 递藏:删去“一般记载它曾归罗马的兰切洛蒂亲王家族所有”(未确认);改为维基百科可查的流转:弗拉斯卡蒂别墅 → 德国古董商 → 威尼斯 → 1939 年大都会。
+- 318622 递藏:删去“又经数位私人收藏家之手”(斯帕克斯之后的中间环节未确认),改为“再往后,它最终归纳尔逊·洛克菲勒所有”。
+- 318622 siblings:删去“据《艺术新闻》2022 年报道,公开展出的五件、没有一件在尼日利亚”(只有标题支持这一数字,没有第二个来源)。
+- 318622 worldThen 与 199003 worldThen:时间对不上。庭院建于 1506–1515 年,大都会给出的埃西吉在位时间约为 1517–1550 年。两处“同一时期”分别改为“在这之前不久”和“稍晚一些”。
+- 24671 siblings:删去“卢浮宫也有他的阅兵盾牌和头盔”(未确认;卢浮宫那件著名的阅兵盾和头盔可能属于查理九世)。
+- 547802 familiar:张飞庙“搬到长江对岸重建”改为“整体搬迁重建”(“对岸”这一细节未确认)。
+- 544227 siblings:删去“大都会自己就藏有好几只;伦敦大英博物馆、巴黎卢浮宫等也都有收藏”的具体馆名,改为“世界上不少博物馆都收藏着同类的小河马”。
+- 544450 siblings:删去“开罗埃及博物馆也藏有同一批发掘中分到的她的雕像”(未确认)。
+- 23939 people:“为航海和比武花光了大半家产”改为“耗费了大量家产”(“大半”这个量无法确认)。
+
+### 仍未联网复核(额度用尽,保留原文,请人工抽查)
+- 教科书级年表:前 30 年屋大维击败安东尼与克娄巴特拉;汉成帝在位、公元 9 年王莽建新;汉谟拉比;二里头;郑州商城;米诺斯文明;梭伦改革、尼布甲尼撒攻陷耶路撒冷、孔子前 551 年生;1517 年葡萄牙人到广州(正德年间);1555 年《奥格斯堡和约》、诺查丹玛斯《预言集》、嘉靖三十四年倭寇;1588 年无敌舰队、1587 年玛丽被处死、万历十四年、利玛窦在肇庆、戚继光;西斯廷天顶画 1508–1512 年;成化鸡缸杯;1860 年圆明园。
+- 人物:哈特谢普苏特是图特摩斯一世之女、嫁图特摩斯二世;森穆特(已标“一般认为”);温洛克带队发掘;蓬特远航浮雕;里克特主持希腊罗马部并著《Kouroi》;Fletcher 基金来自艾萨克·弗莱彻遗赠;迈克尔·洛克菲勒 1961 年失踪;纳尔逊·洛克菲勒任州长和副总统;狄安娜·德·普瓦捷年长约二十岁;凯瑟琳·德·美第奇;卡尔·奥古斯特是歌德的雇主;克利福德 1598 年攻占圣胡安;希利亚德细密画中帽上别着手套;安妮·克利福德夫人的遗产官司;布卢门撒尔是拉扎德合伙人、1934–1941 年任大都会董事会主席;佩德罗·法哈多受意大利人文学者教育。
+- 姐妹作和馆藏:阿布辛拜勒迁建;苏尼翁库罗斯、阿纳维索斯库罗斯、克列欧比斯与比顿;荣军院藏亨利二世盔甲;雅各布图册藏 V&A;皇家军械博物馆、华莱士收藏馆;大都会藏斯卡达莫尔盔甲;大都会藏哈特谢普苏特狮身人面像和跪像;贝莱斯布兰科的木雕檐饰在巴黎装饰艺术博物馆(原文已写“据记载”);富恩蒂杜埃尼亚半圆室;明轩 1981 年开放、仿殿春簃;郎世宁《乾隆皇帝大阅图》。
+- 其他:FESTAC 77 标志;伊约巴尊号延续至今;费昂斯的蓝绿色来自铜;卡托-康布雷西和约与婚约比武;纳克索斯/本地大理石的用料先后;埃及法律禁止文物出口。
+- 已有字段:没有发现明显错误,未作改动。howToSee 一处未动。

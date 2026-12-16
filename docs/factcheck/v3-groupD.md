@@ -72,3 +72,54 @@ Sources key:
 - 80–90 sittings; "I can't see you any longer when I look"; finished after Spain trip without her; "always I"; died 27 July 1946; kept through both wars; Louvre Iberian sculptures -> https://en.wikipedia.org/wiki/Portrait_of_Gertrude_Stein
 - Young Girl with a Flower Basket $115M Christie's 2018; Garçon à la pipe $104.2M Sotheby's 2004 -> LIST; Stein ownership of Flower Basket [GK]
 - Bateau-Lavoir; Toklas autobiography; Matisse Woman with a Hat (SFMOMA); Self-Portrait with Palette (Philadelphia); 1905 Einstein / 废科举 / 同盟会; Cézanne d. Oct 1906; 齐白石 "似与不似" [GK]
+
+## 第二轮核对
+
+说明:本轮 WebFetch(100 次/小时,共享)和 WebSearch(本轮 200 次,共享)额度都在核对中途用尽,下面分三类记录:已核实、已修改/删除、未能核到。
+
+### 指定项目
+- 436532 titleEn "(obverse: The Potato Peeler)":与大都会标题一致,保留。大都会 436532 标题为 "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",对应条目 438722 标题为 "The Potato Peeler (reverse: Self-Portrait with a Straw Hat)" → https://metmuseum.org/art/collection/search/436532 , https://www.metmuseum.org/art/collection/search/438722 (搜索结果标题)。howToSee 未改动。
+- 圣阿德雷斯 1967 年成交价:佳士得原文为 "Sold for £588,000, 1 December 1967"(用的是英镑,不是几尼;页面没写买家,只说后来归大都会)→ https://www.christies.com.cn/features/10-greatest-Impressionist-paintings-sold-at-Christies-10435-3.aspx (已打开)。大都会 437133 页面没有写价格,provenance 栏为空(已打开)。英文维基也没有写价格(已打开)。保持“58.8 万英镑(据佳士得资料)”的写法。
+- 1993 年《有柏树的麦田》私下交易:5700 万美元,卖方为“瑞士工业家埃米尔·比尔勒(1956 年去世)的家族”,买方安嫩伯格随后送给大都会,报道日期 1993 年 5 月 26 日 → https://www.deseret.com/1993/5/26/19048601/pricey-van-gogh-gift-leaves-museum-agog/ (已打开)。
+- 卡塔尔《玩纸牌的人》:2.5 亿美元(1.58 亿英镑),据 Vanity Fair 报道,卖方为希腊船王乔治·恩比里科斯 → https://www.arabianbusiness.com/gcc/qatar-royals-buy-cezanne-painting-for-250m-443738 (已打开;该文把大都会这幅误写为 MoMA,我们的文本不受影响)+ LIST。
+- 波洛克私下交易:《第 17A 号》约 2 亿美元、买方格里芬 → LIST、https://en.wikipedia.org/wiki/Number_17A 、https://www.theartnewspaper.com/news/ken-griffin-spends-reported-usd500m-on-two-abstract-expressionist-paintings (搜索结果标题);《第 5 号,1948》1.4 亿美元 → LIST、https://www.businessinsider.in/A-nude-painting-just-sold-in-New-York-for-a-record-breaking-$157-million---here-are-the-15-most-expensive-paintings-ever-sold/11-Jackson-Pollocks-No-5-1948-140-million/slideshow/64194021.cms (标题即为 "Jackson Pollock's No. 5, 1948 — $140 million")。
+- 夏庞蒂埃 1000 法郎 / 8.4 万法郎、曼齐 2000 法郎:额度用尽,本轮没能再开页面;第一轮已打开对应维基条目(https://en.wikipedia.org/wiki/Madame_Georges_Charpentier_and_Her_Children 、https://en.wikipedia.org/wiki/Ia_Orana_Maria ),来源未变。
+
+### 其他已核实(搜索结果)
+- 梵高博物馆藏有多幅巴黎时期草帽自画像 → https://www.vangoghmuseum.nl/en/collection/s0060V1962v , https://vangoghmuseum.nl/en/collection/s0164V1962
+- 芝加哥艺术博物馆藏 1887 年自画像 → https://artsandculture.google.com/story/qwUxp8PhBIn6-w
+- 奥赛 1889 年自画像 → https://en.Wikipedia.com/wiki/Van_Gogh_self-portrait_(1889) (仅标题级)
+- 埃菲尔铁塔 1887 年 1 月动工、为 1889 年博览会建成 → https://www.toureiffel.paris/en/the-monument/history , https://www.rallypoint.com/shared-links/history-of-the-eiffel-tower-php
+- 光绪 1887 亲政/训政、1889 大婚与归政 → https://www.aisixiang.com/data/68057.html , https://en.wikipedia.org/wiki/1889_in_China (标题级)
+- 高更在阿尔勒约九周 → https://libcat.library.tamu.edu/Record/in00002205083/TOC ("nine turbulent weeks in Arles")
+- 余光中译《梵谷传》→ https://book.douban.com/subject/1092149/ (搜索结果,标题级)
+- 安嫩伯格收藏的印象派、后印象派作品归大都会 → https://www.philanthropyroundtable.org/almanac/1-billion-annenberg-art-collection-donated-to-the-metropolitan-museum/ , https://www.metmuseum.org/exhibitions/listings/2001/annenberg-collection
+- 天坛古柏 → https://www.visitbeijing.com.cn/article/47c1v4kQlmK
+- 勒佩勒捷歌剧院毁于火灾 → https://en.wikipedia.org/wiki/Salle_Le_Peletier
+- 佩罗与科拉利合编《吉赛尔》→ https://en.wikipedia.org/wiki/Jules_Perrot , https://kcballet.org/?p=1457
+- 1874 年日本出兵台湾 → https://en.wikipedia.org/wiki/1874_Japanese_expedition_to_Taiwan (沈葆桢赴台未在标题中出现)
+- 《十四岁的小舞者》蜡像原作在华盛顿国家美术馆、大都会有铜像 → https://www.nga.gov/stories/articles/edgar-degas-only-made-one-little-dancer-and-its-ours , https://metmuseum.org/art/collection/search/196439
+- 圣阿德雷斯:皮特凯恩牧师/Beneficia 基金会、北斋版画、“有旗子的中国画”、雷诺阿称“日本画”、勒卡德尔一家的辨认(维基原文也是推测语气)→ https://en.wikipedia.org/wiki/Garden_at_Sainte-Adresse (已打开)
+
+### 修改
+- 436532 origin(v3 之前的字段,属于明显事实错误):原文说自画像画布的“背面”是削土豆的农妇。大都会的编目是农妇在正面、自画像在背面,已改为“另一面”。script 里的“这块画布的背面”也改为“另一面”。
+- 436535 price.comps[0]:“由埃米尔·比尔勒之子售出”→“由埃米尔·比尔勒的家族售出”;url 改为 Deseret 1993 年的报道。
+- 436535 collectors:“瑞士苏黎世的…埃米尔·格奥尔格·比尔勒家族”/“比尔勒的儿子”→“瑞士工业家…埃米尔·比尔勒的家族”/“比尔勒家族”;删去“出版商、前驻英大使”。
+- 436535 people:删去“出版商”和“做过美国驻英国大使”;“后来…遗赠”改为“还…捐给了大都会”(1991 年就宣布捐赠,早于 1993 年,所以去掉“后来”)。
+- 488978 comps:“大卫·格芬基金会”→“大卫·格芬”;删去“(经苏富比)”。
+
+### 删除
+- 436535 siblings:梵高博物馆藏有寄给提奥的芦苇笔素描,没能核到 → 改为写素描寄给了提奥(依据大都会页面)。
+- 436535 familiar:曲阜孔庙古柏,没能核到,已删,只保留天坛。
+- 436535 trivia:“在当时是梵高作品最贵的成交之一”,没能核到排名,已删。
+
+### 未能核到(额度用尽,内容保留,需要下一轮核对)
+这些都是常识性、教科书级的事实,本轮没能找到来源页面,也没有改动:
+- 435868:克拉克是胜家缝纫机财富继承人、创办棒球名人堂;哥哥斯特林创办克拉克艺术学院;2010–11 年大都会与考陶尔德联合展览;塞尚父亲是银行家;康有为 1891 年办万木草堂、梁启超。
+- 437133:芝加哥艺术博物馆藏《圣阿德雷斯的海滩》;1867 年巴黎博览会日本首次参展;购买阿拉斯加;大政奉还。
+- 438821:高更做过股票经纪人;1891 年西伯利亚大铁路开工;康有为万木草堂。
+- 438815:奥赛藏夏庞蒂埃夫人单人像;雷诺阿出身裁缝家庭、年轻时画过瓷器;1878 年巴黎博览会;大龙邮票;丁戊奇荒。
+- 435621:欧文·戴维斯同年把马奈两幅作品捐给大都会;《干草》藏奥赛;安格尔《查理七世加冕礼上的贞德》藏卢浮宫;贞德供述约 13 岁时在父亲园中听到声音;爱迪生 1879 年;琉球 1879 年。
+- 488978:《第 32 号》藏杜塞尔多夫北威州艺术品收藏馆;《薰衣草之雾》藏华盛顿国家美术馆;克拉斯纳;1950 年朝鲜战争与志愿军入朝。
+- 488221:斯坦因兄妹曾拥有《拿花篮的少女》;托克拉斯自传;马蒂斯《戴帽子的女人》藏旧金山现代艺术博物馆;《拿调色板的自画像》藏费城艺术博物馆;1905 年爱因斯坦、废科举、同盟会;塞尚 1906 年 10 月去世。
+- 438817:1874 年第一次印象派联展及“印象派”名称的由来;沈葆桢赴台;印象派八次联展(1874–1886)。

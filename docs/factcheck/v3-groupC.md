@@ -71,3 +71,42 @@
 - https://www.metmuseum.org/art/collection/search/437826 :1550 年代;106.7 × 133.4 cm;The Jules Bache Collection, 1949;49.7.16;608 号展厅;展签:提香称这类画为 poesie;维纳斯从背后描绘;受惊的丘比特;工作室画过多个版本,这一幅品质出众、出自提香本人。
 - price:https://www.theartnewspaper.com/2022/10/21/a-painting-marketed-as-by-titianbut-also-attributed-to-his-workshopwill-be-offered-at-auction-in-december-for-8m (已打开):苏富比 2022 年 12 月 7 日“提香及工作室”版估价 800 万–1200 万英镑;1998 年在佳士得以 100 万–150 万英镑估价流拍;盖蒂那版 1991 年以 740 万英镑售出;普拉多版 1554 年、最早最好;伦敦国家美术馆、华盛顿国家美术馆也各有一版。2022 年的成交结果没查到,所以只写估价。
 - [一般知识]:《狄安娜与阿克泰翁》《狄安娜与卡利斯托》由伦敦国家美术馆和苏格兰国家美术馆共同拥有(搜索标题能对上,价格没核到,没写);银莲花;莎士比亚长诗 1593;查理五世、腓力二世请提香画像;巴赫是银行家。
+
+## 第二轮核对
+说明:本轮 WebFetch 只成功 3 次(Wikipedia《迷失在大浅滩》、Fortune、Wikipedia《坐在维金纳琴前的年轻女子》),之后共享的 WebFetch 和 WebSearch 额度都用尽;en.wikipedia.org 在 curl 中被代理拦截。其余核对靠搜索结果的标题/URL,两条独立结果一致才算确认。核不到的作品专属细节(收藏经过、人名、年份、金额)一律删除或改写。
+
+### 确认(保留)
+- 11122 盖茨 1998 年买《迷失在大浅滩》、据报道 3000 万美元、当时美国绘画最高价:https://en.wikipedia.org/wiki/Lost_on_the_Grand_Banks (已打开:"reportedly paid $30 million… at the time a record price for an American painting")+ https://archive.seattletimes.com/archive/19980505/2749005/gates-pays-more-than-30-million-for-painting-by-winslow-homer----price-for-seascape-reportedly-is-record-for-american-art (标题:"more than $30 million")。
+- 11122 马歇尔《湾流》藏沃克艺术中心:https://walkerart.org/collections/artworks/gulf-stream (博物馆自己的藏品页 URL)。
+- 437394 1961 年帕克-伯内特拍卖、230 万美元、当时任何画作的拍卖最高价:https://fortune.com/2014/02/28/record-setting-art-sales-of-a-half-century/ (已打开)。
+- 437394 《旗手》1636、1.75 亿欧元、从罗斯柴尔德家族购得:https://www.theartnewspaper.com/2022/01/19/dutch-government-agrees-to-buy-rembrandt-painting-for-euro175m + https://www.guinnessworldrecords.com/world-records/646014-most-expensive-painting-by-rembrandt-in-private-sale + artnews URL(slug 含 rothschild-family)+ https://en.wikipedia.org/wiki/The_Standard_Bearer_(Rembrandt,_1636)。
+- 437394 《荷马》藏莫瑞泰斯:https://www.mauritshuis.nl/en/our-collection/artworks/584-homer (馆方页面 URL)。
+- 437397 苏富比伦敦 2020 年 7 月、1450 万英镑 / 1870 万美元、小幅自画像:https://amp.cnn.com/cnn/style/article/rembrandt-self-portrait-intl-scli-gbr + https://www.thejakartapost.com/life/2020/07/29/rare-rembrandt-sells-for-145-million-at-uk-auction + https://www.rte.ie/news/2020/0728/1156042-rembrandt-self-portrait + https://www.dutchnews.nl/2020/07/small-rembrandt-self-portrait-sold-for-e16m-to-private-buyer (标题含 "Small")。
+- 437881 维米尔《坐在维金纳琴前的年轻女子》苏富比伦敦 2004 年 7 月、约 3000 万美元、25.1 × 20 cm、曾有真伪争议:https://en.wikipedia.org/wiki/A_Young_Woman_Seated_at_the_Virginals (已打开);1620 万英镑:https://www.theartnewspaper.com/2004/09/01/from-the-archive-|-£162-million-vermeer-led-patchy-sales + https://www.foxnews.com/story/vermeer-painting-sells-for-30m-at-auction 。
+- 437869 231 万英镑:https://www.semanticscholar.org/paper/Why-2,310,000-%5Bpounds%5D-for-a-Velazquez:-An-Auction-Yamey/801f6d912aa8f75ab4ba60651c0a450bbc2d8367 ;第一幅拍出百万英镑以上的画:https://spectator.co.uk/article/the-story-of-the-first-painting-to-sell-for-over-a-million-pounds + https://www.countrylife.co.uk/luxury/art-and-antiques/5-sales-made-christies-no-5-first-million-pound-picture-144183 + https://arthistorynews.com/articles/3101_The_first_painting_to_make_a_million_quid 。
+- 435844 《看哪,这人》曾以 1500 欧元估价上拍:https://www.aljazeera.com/news/2024/5/27/spain-unveils-lost-caravaggio-that-nearly-sold-for-1500-euros + https://www.theartnewspaper.com/2024/05/06/new-caravaggio-workonce-estimated-at-auction-for-1500to-go-on-show-at-the-prado ;英国买家、数千万欧元:https://www.thelocal.es/20240507/lost-caravaggio-to-go-on-display-in-spain-after-briton-buys-it-for-e36m + https://spanishnewstoday.com/british_man_pays_millions_for_caravaggio_masterpiece_in_spain_1000048711-a.html 。
+- 435844 《弹鲁特琴的人》一版藏埃尔米塔日:https://www.theartnewspaper.com/2018/01/01/hermitage-gets-caravaggios-lute-player-back-on-song + https://www.thehistoryofart.org/caravaggio/lute-player/ ;大都会 1990 年出版物:https://www.metmuseum.org/met-publications/a-caravaggio-rediscovered-the-lute-player + https://newcriterion.com/issues/1990/5/add-one-caravaggio 。
+- 436838 伦佩茨 2020 年 12 月、430 万欧元、德国拍卖最贵古典大师画:https://www.theartnewspaper.com/2020/12/08/rare-georges-de-la-tour-painting-sells-for-record-euro43mthe-most-expensive-old-master-painting-ever-sold-at-auction-in-germany + https://artlawandmore.com/2020/12/09/rare-georges-de-la-tour-painting-breaks-auction-records-in-germany/ ;拍品是夜景画:https://cdn.antiquestradegazette.com/print-edition/2020/december/2472/news/de-la-tour-nocturne-sets-lempertz-auction-house-record 。
+- 435809 同组《牛群归来》藏维也纳:https://khm.at/en/object/326 ;六幅饭厅组画:https://www.bruegel2018.at/en/six-seasons-for-a-dining-room 。
+- 436105 委托人特吕代纳·德·拉萨布利埃:精确短语检索 "Trudaine de la Sablière" "Death of Socrates" commissioned 命中 https://en.wikipedia.org/wiki/The_Death_of_Socrates 和 https://utpictura18.univ-amu.fr/en/notice/9276-the-death-of-socrates-david (只见标题,未见正文)。
+
+### 改正
+- 11122 price:删去“私下 / 私人交易,不是公开拍卖”(交易方式没核到);“当时被称为美国艺术品的最高价”→“当时美国绘画的最高价”(按 Wikipedia 原话)。
+- 437394 comps 标签和 collectors 加上“帕克-伯内特拍卖行”(Fortune)。
+- 437869 “当时的拍卖世界纪录 / 打破当时单幅画作的拍卖纪录”→“第一幅拍卖价超过一百万英镑的画”(price.summary、comps、precious、quick 第 2 行)。世界纪录的说法只有一个间接来源,没有确认。
+- 436838 price.note:“尺寸和题材都和本画不同”→“据报道是一幅夜景画,题材不同”(尺寸没核到)。
+
+### 删除 / 改写(核不到)
+- 11122 siblings:删去“2022 年大都会霍默大展把它们放在一起对话”;people:删去沃尔夫“1887 年”去世。
+- 437394 collectors:删去“埃里克森家族”,改为“进入私人收藏”。
+- 437397 price:删去“1632 年”“青年时期”(summary、comps 标签、note)。
+- 437881 collectors:删去“同年起担任第二任董事会主席”,改为“大都会早期最重要的捐赠人之一”。
+- 435809 collectors:删去“归安特卫普市所有、1594 年献给恩斯特大公、进入哈布斯堡收藏”,改为“三幅今天在维也纳艺术史博物馆”。
+- 436105 collectors:删去“特吕代纳兄弟在恐怖时期上断头台”“在法国私人手中保存一百多年”。
+- 437869 collectors / comps:删去“拉德纳伯爵家族”“画商维尔登斯坦”“11 月”;siblings / people:删去“安特克拉”“1661 年”“手拿写有名字的纸条”(保留“把自己画进了画里”)。
+- 435844 price:3600 万欧元的数字只有一个来源(The Local 的标题),改为“据报道数千万欧元,各家数字不一”;删去“2021 年”;collectors:删去“1626 年去世”“1628 年出售”;people:删去明尼蒂的推测。
+- 436838 collectors:删去“出自法国的私人收藏”。
+
+### 没能二次核对、仍然保留的内容(额度用尽)
+这些都是画家基本生平、名作藏地或教科书里的历史年份,不是本画专属的金额或收藏经过,所以保留,但要说明本轮没有逐条找到出处:霍默的《哈珀周刊》插图 / 随军 / 1883 年普劳茨内克 / 终身未婚;伦勃朗 1656 年破产、亨德丽琪和提图斯开公司;弗里克 1658、肯伍德宫、伦敦国家美术馆 1669 年自画像;奥特曼创办百货公司;大都会五幅维米尔的名称;《倒牛奶的女仆》《戴珍珠项链的女子》的藏地;维米尔的生平;托雷-比尔格;勃鲁盖尔同组其余作品的名称和藏地(《干草收割》在罗布科维茨宫只核到标题级);约根林克收藏多幅勃鲁盖尔;大卫的生平和《荷拉斯兄弟之誓》《布鲁图斯》《拉瓦锡夫妇像》;英诺森十世像藏多利亚·潘菲利;拉图尔的生平和“国王的画家”头衔、《作弊者》两个版本、卡拉瓦乔《算命者》两个版本;提香的赞助人、《狄安娜》两幅由英格兰和苏格兰两家国家美术馆共有;各条 worldThen / familiar 里的中外历史年份(克伦威尔 1653、查理二世 1660、康熙 1661、郑成功 1662、热兰遮城 1662、乌达内塔 1565、美国宪法 1787、丁酉再乱 1597、《牡丹亭》1598、《罗密欧与朱丽叶》1597、莎士比亚长诗 1593、《天工开物》1637、多尔衮 1650 等)。
+- howToSee 一字未动(已与改动前的文件比对)。tsc 没有报出 groupC 的错误。
