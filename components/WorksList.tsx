@@ -1,17 +1,17 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ALL_WORKS, CHINA_WORKS } from "@/data/works";
 import WorkTile, { tileRatio } from "./WorkTile";
 import { zoneForGallery } from "@/lib/galleries";
 import { MUST_ROUTE } from "@/lib/route";
 import { useIdSet } from "@/lib/store";
+import { FILTERS, presetWorks, worksView } from "@/lib/worksview";
 
-const FILTERS = ["全部", "中国文物", "必看", "一层", "二层", "绘画", "雕塑", "古代文物", "工艺与装饰", "建筑与空间", "武器与盔甲", "收藏", "未看"] as const;
-type F = (typeof FILTERS)[number];
 
 export default function WorksList() {
-  const [f, setF] = useState<F>("全部");
-  const [route, setRoute] = useState(false);
+  const [f, setF] = useState(worksView.filter);
+  const [route, setRoute] = useState(worksView.route);
+  useEffect(() => presetWorks(f, route), [f, route]);
   const saved = useIdSet("met.saved");
   const visited = useIdSet("met.visited");
 

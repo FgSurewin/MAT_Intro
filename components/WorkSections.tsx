@@ -1,0 +1,122 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { WorkGuide } from "@/data/types";
+import { WORKS_BY_ID } from "@/data/works";
+import { posOf, tintOf } from "@/lib/artmeta";
+import { shortTitle } from "@/lib/text";
+
+const paras = (s: string) => s.split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>);
+type Section = { nav: string; title: string; body: React.ReactNode };
+
+// One long page in reading order. Sections without content are left out, so works that
+// only have the older write-up still read well.
+function sectionsOf(w: WorkGuide): Section[] {
+  const near = (w.nearby ?? []).flatMap((id) => WORKS_BY_ID.get(id) ?? []);
+  const all: (Section | false | undefined)[] = [
+    !!w.use && { nav: "用途", title: "它是做什么用的", body: paras(w.use) },
+    w.price && {
+      nav: "价钱", title: "值多少钱",
+      body: (
+        <>
+          <p className="price-sum">{w.price.summary}</p>
+          {w.price.comps.length > 0 && (
+            <ul className="comps">
+              {w.price.comps.map((c, i) => (
+                <li key={i}>
+                  <strong>{c.amount}</strong>
+                  <span>{c.label}</span>
+                  <a href={c.url} target="_blank" rel="noreferrer">看出处</a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {w.price.note && <div className="price-note">{paras(w.price.note)}</div>}
+        </>
+      ),
+    },
+    !!w.precious?.length && {
+      nav: "贵在哪", title: "贵在哪里",
+      body: <ol className="points">{w.precious.map((p, i) => <li key={i}><strong>{p.title}</strong><p>{p.text}</p></li>)}</ol>,
+    },
+    { nav: "由来", title: "由来", body: paras(w.origin) },
+    { nav: "地位", title: "历史与艺术地位", body: paras(w.value) },
+    { nav: "故事", title: "背后的故事", body: paras(w.story) },
+    !!w.collectors && { nav: "收藏", title: "藏家看重什么", body: paras(w.collectors) },
+    !!w.siblings && { nav: "同类", title: "它的兄弟姐妹", body: paras(w.siblings) },
+    { nav: "找一找", title: "现场找一找", body: <ul className="finds">{w.lookFor.map((s, i) => <li key={i}>{s}</li>)}</ul> },
+    { nav: "氛围", title: "感受氛围", body: <p className="feel">{w.feel}</p> },
+    !!w.terms?.length && {
+      nav: "词典", title: "小词典",
+      body: <dl className="terms">{w.terms.map((t) => <div key={t.term}><dt>{t.term}</dt><dd>{t.explain}</dd></div>)}</dl>,
+    },
+    near.length > 0 && {
+      nav: "顺路看", title: "顺路看",
+      body: (
+        <div className="near">
+          {near.map((n) => (
+            <Link key={n.id} href={`/object/${n.id}`}>
+              {n.img ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={n.img} alt="" loading="lazy" style={{ objectPosition: posOf(n.id) }} />
+              ) : (
+                <i style={{ background: tintOf(n.id) }} />
+              )}
+              <span><strong>{shortTitle(n.title)}</strong><small>{n.gallery} 展厅</small></span>
+            </Link>
+          ))}
+        </div>
+      ),
+    },
+  ];
+  return all.filter((s): s is Section => !!s);
+}
+
+export default function WorkSections({ w }: { w: WorkGuide }) {
+  const sections = sectionsOf(w);
+  const nav = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(0);
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    const read = () => {
+      if (!nav.current || !body.current) return;
+      const bar = nav.current.parentElement!.getBoundingClientRect();
+      setStuck(bar.top <= 0);
+      const tops = [...body.current.children].map((el) => el.getBoundingClientRect().top);
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setOn(end ? tops.length - 1 : Math.max(0, tops.filter((t) => t <= bar.height + 40).length - 1));
+    };
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, []);
+
+  // Keep the current name visible in the bar.
+  useEffect(() => {
+    const bar = nav.current;
+    const b = bar?.children[on] as HTMLElement | undefined;
+    if (bar && b) bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
+  }, [on]);
+
+  const go = (i: number) => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    body.current?.children[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  };
+
+  return (
+    <>
+      <div className={`secbar ${stuck ? "stuck" : ""}`}>
+      <nav ref={nav} className="secnav" aria-label="讲解目录">
+        {sections.map((s, i) => (
+          <button key={s.nav} className={i === on ? "on" : ""} aria-current={i === on || undefined} onClick={() => go(i)}>{s.nav}</button>
+        ))}
+      </nav>
+      </div>
+      <div ref={body} className="prose">
+        {sections.map((s) => <section key={s.nav}><h2>{s.title}</h2>{s.body}</section>)}
+      </div>
+    </>
+  );
+}

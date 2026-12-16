@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { MetLite } from "@/lib/met";
 import { ALL_WORKS, WORKS_BY_ID } from "@/data/works";
@@ -7,14 +7,20 @@ import WorkCard from "./WorkCard";
 
 const PAGE = 12;
 
+// The last search, so coming back from a work shows the same results.
+const last = { q: "", onView: true, ids: null as number[] | null, total: 0, objs: {} as Record<number, MetLite | null>, offset: 0 };
+
 export default function SearchView() {
-  const [q, setQ] = useState("");
-  const [onView, setOnView] = useState(true);
-  const [ids, setIds] = useState<number[] | null>(null);
-  const [total, setTotal] = useState(0);
-  const [objs, setObjs] = useState<Record<number, MetLite | null>>({});
+  const [q, setQ] = useState(last.q);
+  const [onView, setOnView] = useState(last.onView);
+  const [ids, setIds] = useState<number[] | null>(last.ids);
+  const [total, setTotal] = useState(last.total);
+  const [objs, setObjs] = useState<Record<number, MetLite | null>>(last.objs);
   const [loading, setLoading] = useState(false);
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(last.offset);
+  useEffect(() => {
+    Object.assign(last, { q, onView, ids, total, objs, offset });
+  }, [q, onView, ids, total, objs, offset]);
 
   const local = q.trim()
     ? ALL_WORKS.filter((w) =>

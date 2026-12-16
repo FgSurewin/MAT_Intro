@@ -1,5 +1,5 @@
-import Today from "@/components/Today";
+import Home from "@/components/Home";
 
-export default function Home() {
-  return <Today />;
+export default function HomePage() {
+  return <Home />;
 }

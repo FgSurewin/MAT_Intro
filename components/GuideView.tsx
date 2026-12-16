@@ -8,14 +8,12 @@ import { useIdSet } from "@/lib/store";
 import Viewer3D, { ZoomView } from "./Viewer3D";
 import CloserLook from "./CloserLook";
 import BackButton from "./BackButton";
+import WorkSections from "./WorkSections";
 
-const paras = (s: string) => s.split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>);
-const TABS = ["由来", "价值", "故事", "找一找", "氛围"] as const;
 type Overlay = "look" | "3d" | "zoom";
 
 export default function GuideView({ w }: { w: WorkGuide }) {
   const zone = zoneForGallery(w.gallery);
-  const [tab, setTab] = useState<(typeof TABS)[number]>("由来");
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const visited = useIdSet("met.visited");
   const saved = useIdSet("met.saved");
@@ -64,18 +62,7 @@ export default function GuideView({ w }: { w: WorkGuide }) {
           <dd>{w.medium}</dd>
         </dl>
 
-        <div className="tabs" role="tablist" aria-label="讲解内容">
-          {TABS.map((t) => (
-            <button key={t} id={`tab-${t}`} role="tab" aria-selected={tab === t} aria-controls="work-panel" className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</button>
-          ))}
-        </div>
-        <div id="work-panel" className="prose" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {tab === "由来" && paras(w.origin)}
-          {tab === "价值" && paras(w.value)}
-          {tab === "故事" && paras(w.story)}
-          {tab === "找一找" && <ul className="finds">{w.lookFor.map((s, i) => <li key={i}>{s}</li>)}</ul>}
-          {tab === "氛围" && <p className="feel">{w.feel}</p>}
-        </div>
+        <WorkSections w={w} />
 
         <p className="note">
           {w.img ? "图片来自大都会艺术博物馆开放数据。" : ""}讲解为本 app 编写,仅供个人参考。
