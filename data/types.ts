@@ -29,6 +29,15 @@ export type WorkGuide = {
   siblings?: string; // 它的“兄弟姐妹”: 世界上同类或同组作品在哪里 (1 段)
   terms?: Term[]; // 小词典: 2–4 个专业词
   nearby?: number[]; // 顺路看: 附近值得一起看的作品 id
+
+  // ---- v3: tour-guide fields ----
+  quick?: string[]; // 30 秒速览: 正好 3 句: 这是什么 / 为什么出名 / 现在先看哪里
+  script?: string; // 导游口播: 60–90 秒、适合朗读的讲解词, 以一个问题开场, 口语化, 不用括号和链接
+  people?: string; // 背后的人: 制作者、使用者、委托人、收藏者/捐赠者的故事 (1–2 段)
+  worldThen?: string; // 同一时期的世界: 同年代中外大事, 能连到馆内其他作品更好 (1 段)
+  expertEye?: Point[]; // 行家怎么看: 鉴定/辨识要点 (瓷器看发色釉面款识, 画作看手笔), 3–4 条
+  trivia?: string[]; // 冷知识与常见误解: 1–3 条
+  familiar?: string; // 和你熟悉的连起来: 联系中国观众熟悉的博物馆、文物、历史或日常 (1 段)
 };
 
 export type Point = { title: string; text: string };
