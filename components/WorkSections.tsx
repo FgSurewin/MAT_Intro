@@ -10,13 +10,50 @@ import { shortTitle } from "@/lib/text";
 const points = (list: { title: string; text: string }[]) => <ol className="points">{list.map((p, i) => <li key={i}><strong>{p.title}</strong><p>{p.text}</p></li>)}</ol>;
 const bullets = (list: string[]) => <ul className="finds">{list.map((s, i) => <li key={i}>{s}</li>)}</ul>;
 const paras = (s: string) => s.split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>);
+const MESSAGE = "想说什么"; // the one section of a painting that starts open
 type Section = { nav: string; title: string; body: React.ReactNode };
 
 // One long page in reading order. Sections without content are left out, so works that
 // only have the older write-up still read well.
 function sectionsOf(w: WorkGuide): Section[] {
   const near = (w.nearby ?? []).flatMap((id) => WORKS_BY_ID.get(id) ?? []);
-  const all: (Section | false | undefined)[] = [
+  const nearby = near.length > 0 && {
+    nav: "顺路看", title: "顺路看",
+    body: (
+      <div className="near">
+        {near.map((n) => (
+          <Link key={n.id} href={`/object/${n.id}`}>
+            {n.img ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={n.img} alt="" loading="lazy" style={{ objectPosition: posOf(n.id) }} />
+            ) : (
+              <i style={{ background: tintOf(n.id) }} />
+            )}
+            <span><strong>{shortTitle(n.title)}</strong><small>{n.gallery} 展厅</small></span>
+          </Link>
+        ))}
+      </div>
+    ),
+  };
+  const a = w.appreciation;
+  const all: (Section | false | undefined)[] = a ? [
+    // Paintings: what it says and how, before where it came from. Market and collecting notes are left out.
+    { nav: MESSAGE, title: "画家想说什么", body: paras(a.message) },
+    { nav: "怎么画", title: "画家是怎么“说”出来的", body: points(a.howItSays) },
+    { nav: "细节", title: "细节里的意思", body: points(a.details.map((d) => ({ title: d.detail, text: d.meaning }))) },
+    { nav: "当时", title: "画这幅画时的画家", body: paras(a.context) },
+    { nav: "读法", title: "不同的读法", body: points(a.readings) },
+    { nav: "问自己", title: "问问自己", body: bullets(a.questions) },
+    { nav: "对照", title: "对照着看", body: paras(a.compare) },
+    { nav: "由来", title: "由来", body: paras(w.origin) },
+    { nav: "地位", title: "历史与艺术地位", body: paras(w.value) },
+    { nav: "故事", title: "背后的故事", body: paras(w.story) },
+    !!w.people && { nav: "人物", title: "背后的人", body: paras(w.people) },
+    !!w.worldThen && { nav: "同时期", title: "同一时期的世界", body: paras(w.worldThen) },
+    { nav: "找一找", title: "现场找一找", body: bullets(w.lookFor) },
+    { nav: "氛围", title: "感受氛围", body: <p className="feel">{w.feel}</p> },
+    nearby,
+  ] : [
     !!w.use && { nav: "用途", title: "它是做什么用的", body: paras(w.use) },
     w.price && {
       nav: "价钱", title: "值多少钱",
@@ -58,24 +95,7 @@ function sectionsOf(w: WorkGuide): Section[] {
       nav: "词典", title: "小词典",
       body: <dl className="terms">{w.terms.map((t) => <div key={t.term}><dt>{t.term}</dt><dd>{t.explain}</dd></div>)}</dl>,
     },
-    near.length > 0 && {
-      nav: "顺路看", title: "顺路看",
-      body: (
-        <div className="near">
-          {near.map((n) => (
-            <Link key={n.id} href={`/object/${n.id}`}>
-              {n.img ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={n.img} alt="" loading="lazy" style={{ objectPosition: posOf(n.id) }} />
-              ) : (
-                <i style={{ background: tintOf(n.id) }} />
-              )}
-              <span><strong>{shortTitle(n.title)}</strong><small>{n.gallery} 展厅</small></span>
-            </Link>
-          ))}
-        </div>
-      ),
-    },
+    nearby,
   ];
   return all.filter((s): s is Section => !!s);
 }
@@ -88,7 +108,7 @@ export default function WorkSections({ w }: { w: WorkGuide }) {
   const [stuck, setStuck] = useState(false);
   // With a quick overview on top, the long sections start closed and open one by one.
   const folds = !!w.quick?.length;
-  const [opened, setOpened] = useState<string[]>([]);
+  const [opened, setOpened] = useState<string[]>(w.appreciation ? [MESSAGE] : []);
   const flip = (nav: string) => setOpened((v) => (v.includes(nav) ? v.filter((x) => x !== nav) : [...v, nav]));
 
   useEffect(() => {

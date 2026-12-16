@@ -12,7 +12,7 @@ import PinnedArt from "./PinnedArt";
 import Narration, { PlayIcon } from "./Narration";
 import { useSpeech } from "@/lib/speech";
 
-type Overlay = "look" | "3d" | "zoom";
+type Overlay = "feel" | "look" | "3d" | "zoom";
 
 export default function GuideView({ w }: { w: WorkGuide }) {
   const zone = zoneForGallery(w.gallery);
@@ -71,6 +71,13 @@ export default function GuideView({ w }: { w: WorkGuide }) {
         <h1>{w.title}</h1>
         <div className="work-en">{w.titleEn}</div>
         <p className="work-tagline">{w.tagline}</p>
+        {w.appreciation && (
+          <section className="first">
+            <h2>先感受 30 秒</h2>
+            <p>{w.appreciation.firstLook}</p>
+            {w.img && <button className="pill solid" onClick={() => open("feel")}>只看画,开始 30 秒</button>}
+          </section>
+        )}
         {!!w.quick?.length && (
           <section className="quick" aria-label="30 秒速览">
             <h2>30 秒速览</h2>
@@ -104,6 +111,7 @@ export default function GuideView({ w }: { w: WorkGuide }) {
       </div>
 
       {overlay === "look" && <CloserLook w={w} onClose={close} />}
+      {overlay === "feel" && <ZoomView src={fullSize(w.img)} preview={w.img} alt={w.title} onClose={close} seconds={30} />}
       {overlay === "zoom" && <ZoomView src={fullSize(w.img)} preview={w.img} alt={w.title} onClose={close} />}
       {overlay === "3d" && (
         <div className="sheet3d">

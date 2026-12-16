@@ -98,8 +98,28 @@ export default function Viewer3D({ src, alt, frame = "painting" }: Props) {
   );
 }
 
-// Full-screen pinch / drag zoom.
-export function ZoomView({ src, preview, alt, onClose }: { src: string; preview?: string; alt: string; onClose: () => void }) {
+// Counts quiet looking time, then says so. Nothing moves on by itself.
+function Quiet({ seconds }: { seconds: number }) {
+  const [left, setLeft] = useState(seconds);
+  useEffect(() => {
+    const end = Date.now() + seconds * 1000;
+    const t = setInterval(() => {
+      const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setLeft(s);
+      if (!s) clearInterval(t);
+    }, 250);
+    return () => clearInterval(t);
+  }, [seconds]);
+  return (
+    <div className="zoom-quiet">
+      {left > 0 ? <span role="timer">{left}</span> : <p role="status">时间到。记住你的第一感觉,再回去看文字。</p>}
+      <i style={{ animationDuration: `${seconds}s` }} />
+    </div>
+  );
+}
+
+// Full-screen pinch / drag zoom. With seconds it becomes a quiet look at the picture, with a countdown.
+export function ZoomView({ src, preview, alt, onClose, seconds }: { src: string; preview?: string; alt: string; onClose: () => void; seconds?: number }) {
   const [t, setT] = useState({ s: 1, x: 0, y: 0 });
   const pts = useRef(new Map<number, { x: number; y: number }>());
   const start = useRef<{ s: number; x: number; y: number; dist: number; cx: number; cy: number } | null>(null);
@@ -153,7 +173,7 @@ export function ZoomView({ src, preview, alt, onClose }: { src: string; preview?
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt} draggable={false} style={{ backgroundImage: preview ? `url(${preview})` : undefined, transform: `translate(${t.x}px, ${t.y}px) scale(${t.s})` }} />
       <button className="zoom-close" onClick={onClose} onPointerDown={(e) => e.stopPropagation()}>✕</button>
-      <div className="zoom-hint">双指缩放,拖动平移,双击放大或还原</div>
+      {seconds ? <Quiet seconds={seconds} /> : <div className="zoom-hint">双指缩放,拖动平移,双击放大或还原</div>}
     </div>
   );
 }

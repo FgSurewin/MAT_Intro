@@ -91,11 +91,12 @@ def record(work):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
+    ap.add_argument("--skip", help="leave out a category, for example 绘画")
     ap.add_argument("--check", action="store_true")
     o = ap.parse_args()
     AUDIO.mkdir(parents=True, exist_ok=True)
     index = json.loads(INDEX.read_text("utf8")) if INDEX.exists() else {}
-    works = scripts()
+    works = [w for w in scripts() if w["category"] != o.skip]
     todo = [w for w in works if (w["id"] in o.ids if o.ids else
             index.get(w["id"], {}).get("print") != w["print"] or not (AUDIO / f"{w['id']}.mp3").exists())]
     print(f"{len(works)} texts to speak, {len(todo)} to record")
