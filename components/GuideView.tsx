@@ -1,14 +1,14 @@
 "use client";
-import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { WorkGuide } from "@/data/types";
 import { zoneForGallery, floorLabel } from "@/lib/galleries";
-import { fullSize, posOf, tintOf } from "@/lib/artmeta";
+import { fullSize, tintOf } from "@/lib/artmeta";
 import { useIdSet } from "@/lib/store";
 import Viewer3D, { ZoomView } from "./Viewer3D";
 import CloserLook from "./CloserLook";
 import BackButton from "./BackButton";
 import WorkSections from "./WorkSections";
+import PinnedArt from "./PinnedArt";
 
 type Overlay = "look" | "3d" | "zoom";
 
@@ -17,6 +17,22 @@ export default function GuideView({ w }: { w: WorkGuide }) {
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const visited = useIdSet("met.visited");
   const saved = useIdSet("met.saved");
+
+  // The action bar steps aside while reading on, and returns on scrolling back or at the end.
+  const [dock, setDock] = useState(true);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      const end = y + window.innerHeight > document.documentElement.scrollHeight - 80;
+      if (y < 60 || end) setDock(true);
+      else if (Math.abs(y - last) < 6) return;
+      else setDock(y < last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Each overlay adds a history entry, so the phone's back gesture closes it instead of leaving the page.
   const open = (o: Overlay) => {
@@ -31,18 +47,15 @@ export default function GuideView({ w }: { w: WorkGuide }) {
   }, []);
 
   return (
-    <article className="work" style={{ "--tint": tintOf(w.id) } as React.CSSProperties}>
+    <article className={`work ${w.img ? "has-art" : ""}`} style={{ "--tint": tintOf(w.id) } as React.CSSProperties}>
       <BackButton />
       {w.img ? (
-        <div className="work-hero">
-          <Image src={fullSize(w.img)} alt={w.title} fill preload sizes="(max-width: 560px) 100vw, 560px" style={{ objectPosition: posOf(w.id), backgroundImage: `url(${w.img})`, backgroundPosition: posOf(w.id) }} />
-          <div className="work-hero-shade" />
-          <button className="work-hero-open" aria-label="放大看整幅作品" onClick={() => open("zoom")} />
+        <PinnedArt img={w.img} alt={w.title}>
           <div className="work-tools">
-            <button className="pill glass" onClick={() => open("zoom")}>放大</button>
-            <button className="pill glass" onClick={() => open("3d")}>3D</button>
+            <button className="pill glass only-big" onClick={() => open("3d")}>3D</button>
+            <button className="pill glass" onClick={() => open("zoom")}>全屏</button>
           </div>
-        </div>
+        </PinnedArt>
       ) : (
         <div className="work-noimg">这件作品目前没有可用的图片,到现场看真迹吧。</div>
       )}
@@ -70,7 +83,7 @@ export default function GuideView({ w }: { w: WorkGuide }) {
         </p>
       </div>
 
-      <div className="dock">
+      <div className={`dock ${dock ? "" : "away"}`}>
         <button className="pill solid grow" onClick={() => open("look")}>走近看,约 {w.minutes} 分钟</button>
         <button className={`pill line ${saved.has(w.id) ? "on" : ""}`} aria-pressed={saved.has(w.id)} onClick={() => saved.toggle(w.id)}>{saved.has(w.id) ? "已收藏" : "收藏"}</button>
         <button className={`pill line ${visited.has(w.id) ? "on" : ""}`} aria-pressed={visited.has(w.id)} onClick={() => visited.toggle(w.id)}>{visited.has(w.id) ? "已看" : "看过"}</button>

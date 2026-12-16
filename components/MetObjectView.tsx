@@ -52,7 +52,7 @@ export default function MetObjectView({ id }: { id: number }) {
           {o.department && (<><dt>部门</dt><dd>{o.department}</dd></>)}
         </dl>
         <WorkActions id={o.objectID} objectURL={o.objectURL} />
-        <p className="note">这件不在 精选里,所以只显示 Met 官方资料。看完觉得值得深入,告诉我,我再给它写一篇中文讲解。</p>
+        <p className="note">这件不在精选里,所以只显示 Met 官方资料。看完觉得值得深入,告诉我,我再给它写一篇中文讲解。</p>
       </div>
     </article>
   );

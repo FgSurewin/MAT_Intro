@@ -180,29 +180,38 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
   background: var(--tint); min-height: 100dvh; position: relative;
   margin-bottom: calc(-1 * (var(--tabbar-h) + var(--bottom) + 20px)); padding-bottom: calc(96px + var(--bottom));
 }
-.work-hero { position: relative; height: 54dvh; overflow: hidden; }
-.work-hero > img { object-fit: cover; background-size: cover; transform: scale(1.05); }
-.work-hero-shade { position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(0 0 0 / 0.3), transparent 28%, transparent 55%, var(--tint) 97%); }
-.work-hero-open { position: absolute; inset: 0; width: 100%; }
+.work { --pin: 0px; }
+.work.has-art { --pin: 38svh; --open: 54svh; } /* picture height while reading, and on arrival */
+.pin { position: sticky; top: calc(var(--pin) - var(--open)); z-index: 6; height: var(--open); pointer-events: none; }
+.pin-pane { position: absolute; inset: auto 0 0; height: calc(var(--open) - var(--gone, 0px)); overflow: hidden; pointer-events: auto; background: var(--tint); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pin.zoomed .pin-pane { touch-action: none; }
+.pin-back { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(22px) brightness(0.72); }
+.pin-art { position: absolute; inset: var(--top) 0 0; will-change: transform; }
+.pin-art img { object-fit: contain; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.pin-reset { position: absolute; right: 16px; bottom: 12px; }
+.pin.small .only-big { display: none; }
 .work-tools { position: absolute; right: 16px; top: calc(var(--top) + 16px); display: flex; gap: 8px; }
 .work-noimg { padding: calc(var(--top) + 92px) 22px 36px; color: rgb(255 255 255 / 0.78); }
 .work-body { padding: 0 22px; position: relative; }
-.work-hero + .work-body { margin-top: -34px; }
+.pin + .work-body { padding-top: 22px; }
 .work-body h1 { font: 700 31px/1.3 var(--serif); text-wrap: balance; }
 .work-body h1.plain-title { font: 700 24px/1.35 var(--sans); }
 .work-en { color: rgb(255 255 255 / 0.78); font-size: 15px; margin-top: 2px; }
 .work-tagline { font: 700 19px/1.6 var(--serif); margin-top: 14px; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 15px; line-height: 1.6; margin: 18px 0; }
 .facts dt, .dim, .work .note { color: rgb(255 255 255 / 0.76); }
-.secbar { position: sticky; top: 0; z-index: 4; background: var(--tint); margin: 10px -22px 0; padding: calc(var(--top) + 8px) 0 8px; transition: padding-left .2s; }
+.secbar { position: sticky; top: var(--pin); z-index: 4; background: var(--tint); margin: 10px -22px 0; padding: calc(var(--top) + 8px) 0 8px; transition: padding-left .2s; }
 .secnav { position: relative; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 0 22px; }
 .secnav::-webkit-scrollbar { display: none; }
-.secbar.stuck { padding-left: 68px; box-shadow: 0 1px 0 var(--line); } /* room for the back button */
-.secbar.stuck .secnav { padding-left: 10px; }
+.has-art .secbar { padding-top: 2px; padding-bottom: 2px; }
+.secbar.stuck { box-shadow: 0 1px 0 var(--line); }
+.work:not(.has-art) .secbar.stuck { padding-left: 68px; } /* room for the back button */
+.work:not(.has-art) .secbar.stuck .secnav { padding-left: 10px; }
 .secnav button { flex: none; min-height: 52px; font-size: 16px; color: rgb(255 255 255 / 0.76); border-bottom: 2px solid transparent; }
 .secnav button.on { color: #fff; font-weight: 700; border-color: #fff; }
 .prose { font-size: 17px; line-height: 1.9; }
-.prose section { padding: 26px 0 14px; scroll-margin-top: calc(var(--top) + 56px); }
+.prose section { padding: 26px 0 14px; scroll-margin-top: calc(var(--pin) + 44px); }
+.work:not(.has-art) .prose section { scroll-margin-top: calc(var(--top) + 56px); }
 .prose h2 { font: 700 23px/1.4 var(--serif); margin-bottom: 10px; }
 .price-sum { font: 700 20px/1.65 var(--serif); }
 .comps { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 10px; }
@@ -230,6 +239,8 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 20; width: min(100%, var(--col));
   display: flex; gap: 8px; padding: 34px 16px calc(16px + var(--bottom)); background: linear-gradient(transparent, var(--tint) 38%);
 }
+.dock { transition: transform .25s, opacity .25s; }
+.dock.away { transform: translate(-50%, 100%); opacity: 0; pointer-events: none; }
 .dock .pill { min-height: 48px; padding: 0 16px; }
 .met-hero { margin-bottom: 20px; }
 

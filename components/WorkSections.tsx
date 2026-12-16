@@ -83,10 +83,10 @@ export default function WorkSections({ w }: { w: WorkGuide }) {
     const read = () => {
       if (!nav.current || !body.current) return;
       const bar = nav.current.parentElement!.getBoundingClientRect();
-      setStuck(bar.top <= 0);
+      setStuck(bar.top <= parseFloat(getComputedStyle(nav.current.parentElement!).top) + 1);
       const tops = [...body.current.children].map((el) => el.getBoundingClientRect().top);
       const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setOn(end ? tops.length - 1 : Math.max(0, tops.filter((t) => t <= bar.height + 40).length - 1));
+      setOn(end ? tops.length - 1 : Math.max(0, tops.filter((t) => t <= bar.bottom + 40).length - 1));
     };
     read();
     window.addEventListener("scroll", read, { passive: true });
