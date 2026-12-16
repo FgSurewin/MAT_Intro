@@ -75,3 +75,57 @@
 - 价格:同组全部在博物馆,没有市场可比,comps 为空。
 - 维京人莱夫·埃里克松约 1000 年到北美,写成“据说”。
 - 没写入:44799 是两尊里年轻的还是年老的那尊(维基百科说大都会年轻那尊高 127 cm,44799 高 104.8 cm,对不上,无法判断)。
+
+## 第二轮核对
+
+说明:WebFetch 预算多次触顶,能抓的都优先用在价格和点名要核的条目上;其余以 WebSearch 结果(标题+来源)佐证。凡没能确认的具体细节,已删除或改写。
+
+### 价格(逐条抓取拍品页核对)
+- 42176 邦瀚斯伦敦 2012-11-08 Lot 227 爵 19.5 cm,含佣金 £26,250 → 确认 https://www.bonhams.com/auction/20024/lot/227/an-archaic-bronze-tripod-wine-vessel-jue-late-shangearly-western-zhou-dynasty
+- 39637 苏富比玉龙首觿 9 cm,估价 30 万–80 万港元,5 月 7 日结拍,无成交价 → 数字确认 https://www.sothebys.com/en/buy/auction/2025/chinese-art/a-jade-dragon-pendant-xi-eastern-zhou-dynasty 。**修正**:页面没写城市,“苏富比香港”改为“苏富比(港元拍场)”。
+- 40406 本碑拓片 236.5×107.5 cm,估价 2,000–3,000 美元,无底价,3 月 25 日结拍,图录写明原碑藏大都会 29.72 → 确认 https://www.sothebys.com/en/buy/auction/2026/chinese-art/a-rubbing-of-an-eastern-wei-stele-commissioned-by 。**修正**:页面没写城市,comp 标签、collectors、trivia 里的“苏富比纽约”都改为“苏富比”。
+- 40406 北魏丁亥年款造像碑 76.8 cm,估价 4 万–6 万美元,9 月 23 日结拍 → 确认 https://www.sothebys.com/en/buy/auction/2020/important-chinese-art/an-inscribed-limestone-buddhist-stele-northern-wei ;纽约拍场:2020 年 9 月苏富比 Important Chinese Art 属纽约亚洲艺术周(https://en.thevalue.com/articles/sothebys-asia-week-new-york-chinese-works-of-art-auction-2020 ,https://news.cgtn.com/news/2020-09-25/Rare-Chinese-bronze-vessel-highlights-Sotheby-s-Asia-Art-Week-auction-U4c9HfvLb2/share_amp.html ,标题级)。
+- 42163 唐夹纻干漆菩萨头像 34 cm,估价 15 万–20 万港元,12 月 4 日结拍,Polychrome 专场 → 确认 https://www.sothebys.com/en/buy/auction/2024/polychrome/a-rare-dry-lacquer-head-of-a-bodhisattva-tang
+- 44805 邦瀚斯纽约 2023-12-14 Lot 45,37.5/35.5 cm,含佣金 US$14,080 → 确认 https://wwtest.bonhams.com/auction/29355/lot/45/two-rare-sancai-glazed-equestrian-figures-tang-dynasty-2
+- 44704 邦瀚斯伦敦 2021-11-02 Lot 215,61/54.5 cm,含佣金 £20,250 → 确认 https://www.bonhams.com/auction/26627/lot/215/an-impressive-pair-of-painted-and-gilt-pottery-figures-of-lokapalas-tang-dynasty-2
+- 44704 苏富比(Gary Graffman 收藏)唐彩绘天王俑 63.3 cm,估价 4,000–6,000 美元,9 月 16 日结拍,无成交价 → 确认 https://www.sothebys.com/buy/7acdcabc-e94a-4d12-889e-82008cb781d4/lots/17ac015f-5968-4258-97cd-d7642f72be35
+- 75765 苏富比唐三彩仕女坐俑 35 cm,估价 2 万–3 万美元,9 月 22 日结拍 → 确认 https://www.sothebys.com/en/buy/auction/2021/important-chinese-art-5/a-sancai-glazed-pottery-figure-of-a-seated-court ;页面没写城市,“纽约”按 2021 年 9 月苏富比纽约亚洲艺术周(https://www.sothebys.com/en/press/sothebys-asia-week-achieves-36-4-million-in-new-york ,https://auctiondaily.com/news/the-complete-results-of-2021s-fall-asia-week-auctions ,标题级)保留。
+- 42183 邦瀚斯纽约 2020-09-21 Lot 167 鎏金银碗 20.8 cm,估价 20 万–30 万美元,页面无成交价 → 确认 https://www.bonhams.com/auction/26128/lot/167/an-exceptional-parcel-gilt-silver-lobed-bowl-tang-dynasty-7th-8th-centuries
+- 42731 佳士得香港 2018-05-30 Lot 2858 水月观音 66 cm,落槌 2500 万港元、含佣金 3010 万港元 → 确认 https://en.thevalue.com/articles/christies-hong-kong-2018-spring-sales-contemplating-the-divine-fine-buddhist-art-result (另有拍品页 https://www.christies.com.cn/zh/lot/lot-6146096)
+
+### 点名条目
+- 何尊 1963 年出土于宝鸡贾村镇、铭文“宅兹中国”是“中国”一词最早的文字记录、今为宝鸡青铜器博物院镇院之宝 → 确认 https://www.news.cn/local/20240927/89c57f201ec74a3380677d5b89b86001/c.html
+- 郑玄释“禁”:“禁,承尊之器也,名之为禁者,因为酒戒也”(《仪礼·士冠礼》注) → 确认 https://m.thepaper.cn/newsDetail_forward_29506371 (该页也提到 2012 年宝鸡石鼓山铜禁,未写入)
+- 《尚书·酒诰》告诫不可酗酒、以殷为鉴 → https://ctext.org/shang-shu/announcement-about-drunkenness ;https://www.rujiazg.com/article/7567 (标题级)
+- 鉴真干漆像:脱活干漆、约 763 年(鉴真去世那年)完成、国宝、弟子忍基主持 → 确认 https://www.mlit.go.jp/tagengo-db/en/R1-00287.html 。正文“圆寂前后,弟子们用干漆为他造了一尊坐像”与此相符。
+- 扬州大明寺鉴真纪念堂 → https://www.aisixiang.com/data/98145.html (梁思成设计方案,标题级)
+- 何家村窖藏:1970 年 10 月西安南郊何家村出土,文物 1000 余件,后全部入藏陕西历史博物馆,含鎏金舞马衔杯纹银壶 → 确认 https://www.sohu.com/a/732950187_501362 ;https://www.chinanews.com.cn/dxw/2022/10-18/9875574.shtml
+- 拂菻狗:《旧唐书·高昌传》“七年,文泰又献狗雌雄各一,高六寸,长尺余,性甚慧,能曳马衔烛,云本出拂菻国。中国有拂菻狗,自此始也。”(武德七年)→ 确认 https://www.thepaper.cn/newsDetail_forward_11878476
+- 独乐寺:辽统和二年(984 年)重建,十一面观音高 16.08 米,观音阁是国内最古老的木结构楼阁 → 确认 https://www.xinhuanet.com/20251107/b84304589ffd47088f682be77d0a9bfe/c.html 。**修正**:trivia 原写“建于辽代 984 年……木构高层楼阁”,改为“辽代 984 年重建……木结构楼阁”,并点明是十一面观音。
+- 44799 材质与年代:维基百科说这组罗汉是低温釉陶(terracotta),说是炻器不对;年代越来越倾向 12 世纪的金代,费城和纽约年轻那尊的热释光测年中值约 1210 年;龙泉务窑 1983 年起发掘,Gillman 2013 年认为可能在此烧造 → https://en.wikipedia.org/wiki/Yixian_glazed_pottery_luohans
+  - **修正** trivia:原“也有资料把它归为釉陶”改为“也有研究者认为它其实是低温烧成的釉陶,说它是炻器并不准确”。expertEye 的年代争论措辞与维基百科一致,保留。
+  - **修正** people:原“龙泉务辽代窑址出土过特征相近的残片”无法确认,改为“龙泉务窑址从 1983 年起开始发掘,有学者认为罗汉可能就是在那里烧成的”。
+  - **修正** collectors/script/trivia:维基百科只说柏林那尊“长期被认为已经遗失”,2001 年在艾尔米塔什重新发现,且只是 60 cm 的头胸残件;原稿“毁于二战”“在库房里被学者重新见到”改为“长期被认为已经遗失……被重新发现”,并注明只剩头部和上身。
+  - 1912 佩琴斯基、1913 巴黎展出两件、1914 大英博物馆、存世约十件及所在馆、多伦多后配头、波士顿改塑头 → 同上页确认。
+
+### 其他常识条目
+- 昭陵六骏两骏在宾大博物馆、四骏在西安碑林 → https://www.xinhuanet.com/ci/20240511/ad8cdbd5538f4e66a3bd9f4a354b34d2/c.html ;https://m.thepaper.cn/detail/32616907 (标题级,加上首轮的宾大博物馆页)
+- 唐三彩重新闻名:1905–1909 年修陇海铁路汴洛段时在洛阳北邙山下毁坏一批唐墓,出土大量三彩,古董商运到北京 → 确认 https://m.thepaper.cn/newsDetail_forward_15620519 。**修正**:44805 collectors 和 trivia 的“一般认为……修铁路”改成有出处的具体说法(汴洛铁路、1905–1909、北邙山)。
+- 曾侯乙十六节龙凤玉挂饰:5 块玉料、3 个活环、1 个玉销,可弯曲卷折,战国早期,湖北省博物馆 → 确认 https://www.ourchinastory.com/cn/17304 。siblings 写成“五块玉料……三个活环和一根玉销”。
+- 《簪花仕女图》藏辽宁省博物馆 → https://www.chinanews.com.cn/gn/2023/02-20/9957037.shtml ;https://www.chinanews.com.cn/cul/2026/06-09/10637018.shtml (标题级)
+- 龙门宾阳中洞维摩诘场面 → https://caeacollections.lib.uchicago.edu/browse/collection/13847/time (标题级);梅兰芳《天女散花》→ https://www.bu.edu/asian/2014/02/21/event-experimenting-with-apsara-飛天-mei-lanfangs-new-opera-fairy-gives-flowers-to-the-earth-and-peking-opera-modernism-workshop-0307201 (标题级)
+- 纳尔逊-阿特金斯《南海观音》,辽或金 → https://customprints.nelson-atkins.org/detail/510318/chinese-artist-guanyin-of-the-southern-sea-liao-907–1125-or-jin-dynasty-1115–1234 (标题里写明朝代)
+- 卑路斯客死长安 → https://en.wikipedia.org/wiki/Peroz_III (标题级)
+- 大都会移除赛克勒姓氏(2021 年 12 月),赛克勒侧翼即丹铎神庙所在 → https://www.metmuseum.org/press/news/2021/the-met-and-sackler-families-announce-removal-of-the-family-name-in-dedicated-galleries ;https://en.wikipedia.org/wiki/Sackler_Wing
+- 毗沙门天王信仰在唐代兴盛 → https://cga.shanghai.nyu.edu/?p=10183 (标题级)
+- 阿斯特庭院开放时间:基督教科学箴言报 1981-07-07 报道“A touch of Ming in New York City” → https://csmonitor.com/1981/0707/070701.html 。**修正**:“1980 年前后建成开放”改为“20 世纪 80 年代初建成开放”(维基百科与其他来源年份不一,不写具体年)。
+- 纯年代类常识(前 1046 年、新王国约前 1070 年结束、腓尼基字母、哈特谢普苏特、前 221 年、阿育王、布匿战争、亚里士多德卒于前 322 年、537 年圣索菲亚、618/629/622 年、701/712/710/711/732 年、751/755/762 年、651/690 年、1004/1066 年)以及《礼记》引文:都是标准参考书里的年份和原文,没有逐条另找 URL,未改。
+
+### 删除 / 改写(未能确认)
+- 42176 precious“角比爵少见……存世数量一般认为要少得多”:找不到出处,删除整条(precious 剩 3 条)。
+- 42163 trivia“福州脱胎漆器一般认为由夹纻发展而来”:抓取预算用尽,没能确认,改为不涉及福州的说法。
+- 44805 trivia“蓝彩一般认为较珍贵、带蓝彩的三彩器相对少见”:查到的考古文章没有这个说法,删去,只保留“蓝色用钴料”。
+- 44704 script“能烧成这么高大的一件,一般说明墓主人的身份不低”:无出处推断,改为“能完整烧成这么高大的一件很不容易”。
+
+### 已有字段
+- 没有改动任何 v3 之前的字段;没有发现需要改正的明显事实错误。

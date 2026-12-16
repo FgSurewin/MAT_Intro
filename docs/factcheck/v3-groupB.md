@@ -69,3 +69,66 @@
 - 拍卖参考:《撑阳伞的一群人(午休)》2004-12-01 苏富比含佣金 23,528,000 美元,估价 900–1200 万 → https://antiquesandthearts.com/new-record-of-23-5-million-achieved-for-a-john-singer-sargent-painting/ (仅称“当时纪录”,未声称今天仍是纪录)
 - 常识性:1884 中法战争;印象派独立展;雷诺阿《夏庞蒂埃夫人》1879 年沙龙成功(本 app 438815);任伯年(已注明无直接联系)。
 - 已删:“画像时她常常坐不住”;大都会 1916 年购价(未取证)。
+
+## 第二轮核对
+
+说明:本轮开始不久,WebFetch(每小时 100 次,共用)和 WebSearch(本轮 200 次,共用)额度都已用尽,只做了 12 次检索、0 次成功抓取。检索结果只有标题和 URL,没有摘要,所以下面的“已确认”都是多个来源标题吻合的标题级确认。无法确认的具体细节按要求删掉或改写;少数教科书级史实保留,单独列出,供下一轮补检索。
+
+### 已确认(→ URL)
+- 隆达尼尼美杜莎在慕尼黑古代雕塑馆(204758 siblings/value/expertEye)→ https://en.wikipedia.org/wiki/Medusa_Rondanini ;https://de.wikipedia.org/wiki/Datei:Rondanini_Medusa_Glyptothek_Munich_252_n2.jpg
+- 卡诺瓦 1757–1822 → https://www.metmuseum.org/toah/hd/nova/hd_nova.htm (标题“Antonio Canova (1757–1822)”)
+- 卡诺瓦 1815 年赴巴黎追回被掠艺术品、《观景楼的阿波罗》回到梵蒂冈(204758 people)→ https://en.m.wikipedia.org/wiki/Napoleonic_looting_of_art ;https://www.catholic.com/encyclopedia/antonio-canova (标题级,两个来源)
+- 卡诺瓦为拿破仑雕像(204758 worldThen)→ https://iconotheca.com/artworks/antonio-canova/canova-napoleon-as-mars-the-peacemaker/
+- 卡尔波《乌哥利诺》青铜版今藏奥赛(204812 siblings)→ https://www.musee-orsay.fr/en/artworks/ugolin-630 ;https://art.rmngp.fr/en/library/artworks/jean-baptiste-carpeaux_ugolin_bronze_sculpture-technique_1863
+- 卡尔波 1827–1875 → https://gazette-drouot.com/en/lots/25591490 (标题“Jean-Baptiste CARPEAUX (1827-1875)”)
+- 萨克勒捐赠、以纪念父母名义(42716)→ https://www.metmuseum.org/art/collection/search/42716 (按完整 credit line 检索返回本页)
+- 《赵城金藏》由八路军抢运、今藏国家图书馆(42716 trivia)→ https://en.wikipedia.org/wiki/Zhaocheng_Jin_Tripitaka ;https://www.chinadaily.com.cn/a/201708/15/WS59bb6297a310d4d9ab7e3ceb_2.html (“Sutras saved by soldiers”)
+- 柏林伊斯兰艺术博物馆藏卡尚光泽彩砖米哈拉布(449537 siblings)→ https://islamic-art.smb.museum/en/story/kashan-mihrab ;https://artsandculture.google.com/asset/prayer-niche-mihrab-from-kashan-unknown/YAF4CAbkCxtCeg
+- 洛伊茨较小版本 2022 年 5 月佳士得成交约 4500 万美元(11417 price)→ https://x.com/ChristiesInc/status/1524912815102107649 (佳士得官方账号:“price realized $45 million”,艺术家拍卖纪录);另见 Wikipedia 原链接。comp 的 url 已改为佳士得来源。
+- 萨金特《撑阳伞的一群人》2004 年 2350 万美元纪录(12127 price)→ https://heni.com/news/article/john-singer-sargent-group-with-parasols-2004-12-01 ;https://sothebys.com/en/auctions/ecatalogue/2004/american-paintings-drawings-and-sculpturebr-including-property-from-the-collection-of-rita-and-daniel-fraad-n08032/lot.7.html ;原 antiquesandthearts 链接
+- 布洛杰特是大都会创始人之一(10481 collectors/people)→ https://www.metmuseum.org/perspectives/today-in-met-history-march-28 ;https://en.wikipedia.org/wiki/William_Tilden_Blodgett ;https://research.frick.org/directory/detail/800 (标题级)
+- 门罗持旗:保留“一般认为”(属传统认定)→ https://edsitement.neh.gov/closer-readings/emanuel-leutzes-symbolic-scene-washington-crossing-delaware (标题级,未见原文)
+- 纽约—堪萨斯城直线距离:按坐标自行计算约 1760 km(原写“近一千八百公里”,已改为“约一千七百六十公里”)
+
+### 已修正
+- 42716 trivia:“近一千八百公里”→“约一千七百六十公里”。
+- 449537、452102 nearby:删去 42716(中国展厅 206,不在伊斯兰展区附近;本 app 里伊斯兰展区只有这两件,互相链接)。
+- 11417 worldThen / 10481 worldThen:“同样以单幅画售票展出的方式”→“也在纽约展出、轰动一时”(洛伊茨画 1851 年是否收费,第一轮已标为未核实,前后矛盾)。
+- 11417 price:4500 万美元 comp 的 url 从 Wikipedia 换成佳士得官方来源。
+- 10481 price.summary:“估价通常在几十万美元”(由两例推到一般)→“近年苏富比拍卖的两幅小幅油画,估价都在几十万美元”。
+
+### 已删除/改写(无法确认)
+- 204758 people:卡诺瓦生于波萨尼奥。
+- 204758 siblings:梵蒂冈版“今天仍立在…庭院里”和年代 1797–1801 → 改为“当年被放在《观景楼的阿波罗》空出的位置上”(大都会页面)。
+- 204758 trivia[0]:“两件作品今天都在梵蒂冈博物馆”→ 换成合同签字/1806 年完成(大都会页面)。
+- 204758 expertEye:“以最后一道精细打磨著称”→ 只描述表面效果。
+- 204812 people:生于瓦朗谢讷。
+- 204812 siblings / price.note:缩小版“青铜和陶土”“去世后由家族或铸造厂生产”。
+- 42716 quick[1]:“海外收藏中尺幅最大的中国寺观壁画之一”→ 只写尺寸。
+- 42716 trivia[0]:年份 1942(只确认了八路军抢运、今藏国图)。
+- 42716 people/collectors:萨克勒生卒年、精神科医生、医药广告、北大赛克勒博物馆、2021 年撤名、父母名字。
+- 449537 siblings:卡尚米哈拉布“13 世纪”。
+- 449537 familiar:化觉巷、清净寺及“木雕或砖雕”;元青花钴料与伊朗有关(带“一般认为”的具体论断)→ 改为中国清真寺的礼拜龛朝西。
+- 449537 worldThen:伊本·白图泰“近三十年”“在非斯口述”。
+- 452102 siblings:德累斯顿、檀香山“香格里拉”、柏林阿勒颇厅 → 改为指向本馆米哈拉布及大都会文章里的补配部件。
+- 452102 collectors/people:克沃尔基安“亚美尼亚裔”“著名伊斯兰艺术品商人”。
+- 452102 worldThen:奥朗则布去世、富士山宝永喷发。
+- 11417 collectors/people:肯尼迪“苏格兰出生”“银行家、铁路投资人”。
+- 11417 use:“大量复制成版画,挂进千家万户和教室”→“图像被反复复制,印进了课本”。
+- 11417 familiar:《开国大典》“引起过史实讨论”。
+- 10481 people:“科尔少有的入室弟子”。
+- 10481 use:“此后在伦敦和美国其他城市巡回展出”。
+- 10481 siblings:底特律《科托帕希火山》;宾夕法尼亚美术学院 2018 年购入(第一轮给的来源是 artdaily 的图片地址 close.gif,不是有效来源)。
+
+### 保留但未检索(教科书级史实,额度用尽,待下一轮补 URL)
+- 1804 拿破仑加冕;嘉庆年间;大卫《苏格拉底之死》1787(本 app 436105)。
+- 卡尔波《舞蹈》引发争议;罗丹《思想者》源自《地狱之门》上的但丁;但丁“饥饿胜过悲痛”的歧义;福州船政局 1866;赵武灵王沙丘宫饿死;莫奈《圣阿德雷斯的花园》1867(本 app 437133)。
+- 但丁 1321 年去世;元代 1315 年首科;永乐宫《朝元图》;广胜上寺飞虹塔、水神庙元代戏剧壁画。
+- 冯太后 442–490、均田制;克洛维 486 年;云冈石窟;494 年迁都。
+- 澶渊之盟 1005;维京人约 1000 年到北美;下华严寺辽代彩塑;古琴面板用桐木;观音宋代前后女性化。
+- 黑死病;伊本·白图泰游记写到中国;红巾军 1351。
+- 1707 英苏合并;康熙四十六年。
+- 1851 水晶宫世博会、《白鲸》、金田起义;洛伊茨 1816–1868。
+- 1859 洪堡去世、《物种起源》、第二次鸦片战争;丘奇师从科尔;雪山“一般认为”是钦博拉索山。
+- 1884 中法战争;印象派独立展;任伯年;高特罗夫人“据说”用淡紫色粉(按轶闻处理)。
+- 画室“阿波罗”石膏像源自《观景楼的阿波罗》。

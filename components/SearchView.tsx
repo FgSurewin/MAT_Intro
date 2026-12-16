@@ -8,7 +8,7 @@ import WorkCard from "./WorkCard";
 const PAGE = 12;
 
 // The last search, so coming back from a work shows the same results.
-const last = { q: "", onView: true, ids: null as number[] | null, total: 0, objs: {} as Record<number, MetLite | null>, offset: 0 };
+const last = { q: "", onView: true, ids: null as number[] | null, total: 0, objs: {} as Record<number, MetLite | null>, offset: 0, hits: [] as number[] };
 
 export default function SearchView() {
   const [q, setQ] = useState(last.q);
@@ -18,12 +18,14 @@ export default function SearchView() {
   const [objs, setObjs] = useState<Record<number, MetLite | null>>(last.objs);
   const [loading, setLoading] = useState(false);
   const [offset, setOffset] = useState(last.offset);
+  const [hits, setHits] = useState<number[]>(last.hits);
   useEffect(() => {
-    Object.assign(last, { q, onView, ids, total, objs, offset });
-  }, [q, onView, ids, total, objs, offset]);
+    Object.assign(last, { q, onView, ids, total, objs, offset, hits });
+  }, [q, onView, ids, total, objs, offset, hits]);
 
+  // Guided works match by name, or because the Met search found them (for example by the number on the label).
   const local = q.trim()
-    ? ALL_WORKS.filter((w) =>
+    ? ALL_WORKS.filter((w) => hits.includes(w.id) ||
         [w.title, w.titleEn, w.artist, w.artistEn].some((s) => s.toLowerCase().includes(q.trim().toLowerCase())),
       )
     : [];
@@ -55,6 +57,7 @@ export default function SearchView() {
       const r = await fetch(`/api/met/search?q=${encodeURIComponent(term)}&onView=${onView ? 1 : 0}&offset=${off}&limit=${PAGE}`);
       const j = (await r.json()) as { total: number; objectIDs: number[] };
       const newIds = j.objectIDs.filter((id) => !WORKS_BY_ID.has(id));
+      setHits(j.objectIDs.filter((id) => WORKS_BY_ID.has(id)));
       setTotal(j.total);
       setOffset(off);
       setIds((prev) => (off === 0 ? newIds : [...(prev || []), ...newIds]));
@@ -69,7 +72,7 @@ export default function SearchView() {
   return (
     <div>
       <form className="searchbar" onSubmit={(e) => { e.preventDefault(); run(0); }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="中文找精选,英文搜全馆,如 Monet、jade" enterKeyHint="search" />
+        <input value={q} onChange={(e) => { setQ(e.target.value); setHits([]); }} placeholder="中文找精选,英文搜全馆,如 Monet、jade" enterKeyHint="search" />
         <button className="btn primary" type="submit">搜索</button>
       </form>
       <label className="toggle">
@@ -87,7 +90,7 @@ export default function SearchView() {
         <>
           <h2 className="sub">全馆藏品</h2>
           <p className="note" style={{ margin: "0 0 8px" }}>Met 官方数据,共 {total} 件匹配(只支持英文检索)。</p>
-          {ids.length === 0 && !loading && <div className="empty">没有找到。试试英文关键词。</div>}
+          {ids.length === 0 && !hits.length && !loading && <div className="empty">没有找到。试试英文关键词。</div>}
           <div className="list">
             {ids.map((id) => {
               const o = objs[id];
