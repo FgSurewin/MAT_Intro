@@ -9,6 +9,8 @@ import CloserLook from "./CloserLook";
 import BackButton from "./BackButton";
 import WorkSections from "./WorkSections";
 import PinnedArt from "./PinnedArt";
+import Narration, { PlayIcon } from "./Narration";
+import { useSpeech } from "@/lib/speech";
 
 type Overlay = "look" | "3d" | "zoom";
 
@@ -17,6 +19,7 @@ export default function GuideView({ w }: { w: WorkGuide }) {
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const visited = useIdSet("met.visited");
   const saved = useIdSet("met.saved");
+  const speech = useSpeech(w.script);
 
   // The action bar steps aside while reading on, and returns on scrolling back or at the end.
   const [dock, setDock] = useState(true);
@@ -55,6 +58,9 @@ export default function GuideView({ w }: { w: WorkGuide }) {
             <button className="pill glass only-big" onClick={() => open("3d")}>3D</button>
             <button className="pill glass" onClick={() => open("zoom")}>全屏</button>
           </div>
+          {w.script && (
+            <button className="round pin-play" aria-label={speech.state === "playing" ? "暂停讲解" : "播放讲解"} onClick={speech.toggle}><PlayIcon playing={speech.state === "playing"} /></button>
+          )}
         </PinnedArt>
       ) : (
         <div className="work-noimg">这件作品目前没有可用的图片,到现场看真迹吧。</div>
@@ -64,6 +70,13 @@ export default function GuideView({ w }: { w: WorkGuide }) {
         <h1>{w.title}</h1>
         <div className="work-en">{w.titleEn}</div>
         <p className="work-tagline">{w.tagline}</p>
+        {!!w.quick?.length && (
+          <section className="quick" aria-label="30 秒速览">
+            <h2>30 秒速览</h2>
+            <ol>{w.quick.map((q, i) => <li key={i}>{q}</li>)}</ol>
+          </section>
+        )}
+        {w.script && <Narration text={w.script} speech={speech} />}
         <dl className="facts">
           <dt>位置</dt>
           <dd>{zone ? `${floorLabel(zone.floor)} ${zone.name},` : ""}{w.gallery} 展厅</dd>

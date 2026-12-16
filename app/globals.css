@@ -231,6 +231,28 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 .near span { display: grid; }
 .near strong { font: 700 17px/1.4 var(--serif); }
 .near small { font-size: 14px; color: rgb(255 255 255 / 0.78); }
+.quick { margin-top: 20px; }
+.quick h2 { font-size: 15px; font-weight: 700; color: rgb(255 255 255 / 0.78); }
+.quick ol { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; counter-reset: q; }
+.quick li { counter-increment: q; position: relative; padding-left: 32px; font-size: 17px; line-height: 1.7; }
+.quick li::before { content: counter(q); position: absolute; left: 0; top: 0; font: 700 20px/1.45 var(--serif); }
+.narr { margin: 20px 0; border-radius: 14px; background: rgb(255 255 255 / 0.1); padding: 14px 16px; }
+.narr-row { display: flex; gap: 14px; align-items: center; }
+.narr-row > div { flex: 1; display: grid; line-height: 1.5; }
+.narr-row small { font-size: 14px; color: rgb(255 255 255 / 0.8); }
+.narr-play { width: 52px; height: 52px; flex: none; border-radius: 50%; background: #fff; color: var(--tint); display: grid; place-content: center; }
+.narr-text { margin-top: 12px; font-size: 17px; line-height: 1.9; }
+.narr-text p + p { margin-top: 10px; }
+.narr-text .now { background: #fff; color: var(--tint); box-shadow: 0 0 0 3px #fff; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pin-play { position: absolute; left: 16px; bottom: 12px; background: rgb(0 0 0 / 0.62); }
+.work.has-art .prose .fold { scroll-margin-top: calc(var(--pin) + 56px); }
+.prose .fold { padding: 0; border-bottom: 1px solid var(--line); }
+.prose .fold h2 { margin: 0; font-size: 20px; }
+.prose .fold h2 button { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; text-align: left; }
+.fold h2 i { width: 10px; height: 10px; margin: 0 4px 4px 12px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.fold h2 [aria-expanded="true"] i { transform: translateY(5px) rotate(225deg); }
+.fold > :last-child:not(h2) { margin-bottom: 22px; }
+.fold .finds li:last-child { border: 0; padding-bottom: 0; }
 .prose p + p { margin-top: 14px; }
 .finds { list-style: none; padding: 0; display: grid; gap: 14px; }
 .finds li { padding-bottom: 14px; border-bottom: 1px solid var(--line); }

@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { WorkGuide } from "@/data/types";
 import { WORKS_BY_ID } from "@/data/works";
 import { posOf, tintOf } from "@/lib/artmeta";
 import { shortTitle } from "@/lib/text";
 
+const points = (list: { title: string; text: string }[]) => <ol className="points">{list.map((p, i) => <li key={i}><strong>{p.title}</strong><p>{p.text}</p></li>)}</ol>;
+const bullets = (list: string[]) => <ul className="finds">{list.map((s, i) => <li key={i}>{s}</li>)}</ul>;
 const paras = (s: string) => s.split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>);
 type Section = { nav: string; title: string; body: React.ReactNode };
 
@@ -37,14 +40,19 @@ function sectionsOf(w: WorkGuide): Section[] {
     },
     !!w.precious?.length && {
       nav: "贵在哪", title: "贵在哪里",
-      body: <ol className="points">{w.precious.map((p, i) => <li key={i}><strong>{p.title}</strong><p>{p.text}</p></li>)}</ol>,
+      body: points(w.precious),
     },
+    !!w.expertEye?.length && { nav: "行家", title: "行家怎么看", body: points(w.expertEye) },
     { nav: "由来", title: "由来", body: paras(w.origin) },
     { nav: "地位", title: "历史与艺术地位", body: paras(w.value) },
     { nav: "故事", title: "背后的故事", body: paras(w.story) },
+    !!w.people && { nav: "人物", title: "背后的人", body: paras(w.people) },
+    !!w.worldThen && { nav: "同时期", title: "同一时期的世界", body: paras(w.worldThen) },
+    !!w.familiar && { nav: "联系", title: "和你熟悉的连起来", body: paras(w.familiar) },
     !!w.collectors && { nav: "收藏", title: "藏家看重什么", body: paras(w.collectors) },
     !!w.siblings && { nav: "同类", title: "它的兄弟姐妹", body: paras(w.siblings) },
-    { nav: "找一找", title: "现场找一找", body: <ul className="finds">{w.lookFor.map((s, i) => <li key={i}>{s}</li>)}</ul> },
+    { nav: "找一找", title: "现场找一找", body: bullets(w.lookFor) },
+    !!w.trivia?.length && { nav: "冷知识", title: "冷知识与常见误解", body: bullets(w.trivia) },
     { nav: "氛围", title: "感受氛围", body: <p className="feel">{w.feel}</p> },
     !!w.terms?.length && {
       nav: "词典", title: "小词典",
@@ -78,6 +86,10 @@ export default function WorkSections({ w }: { w: WorkGuide }) {
   const body = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(0);
   const [stuck, setStuck] = useState(false);
+  // With a quick overview on top, the long sections start closed and open one by one.
+  const folds = !!w.quick?.length;
+  const [opened, setOpened] = useState<string[]>([]);
+  const flip = (nav: string) => setOpened((v) => (v.includes(nav) ? v.filter((x) => x !== nav) : [...v, nav]));
 
   useEffect(() => {
     const read = () => {
@@ -101,6 +113,8 @@ export default function WorkSections({ w }: { w: WorkGuide }) {
   }, [on]);
 
   const go = (i: number) => {
+    const nav = sections[i].nav;
+    if (folds && !opened.includes(nav)) flushSync(() => flip(nav));
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     body.current?.children[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" });
   };
@@ -115,7 +129,15 @@ export default function WorkSections({ w }: { w: WorkGuide }) {
       </nav>
       </div>
       <div ref={body} className="prose">
-        {sections.map((s) => <section key={s.nav}><h2>{s.title}</h2>{s.body}</section>)}
+        {sections.map((s) => {
+          const open = !folds || opened.includes(s.nav);
+          return (
+            <section key={s.nav} className={folds ? "fold" : ""}>
+              <h2>{folds ? <button aria-expanded={open} onClick={() => flip(s.nav)}>{s.title}<i aria-hidden="true" /></button> : s.title}</h2>
+              {open && s.body}
+            </section>
+          );
+        })}
       </div>
     </>
   );
