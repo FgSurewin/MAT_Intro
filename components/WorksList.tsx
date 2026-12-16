@@ -1,15 +1,13 @@
 "use client";
 import { useState } from "react";
-import { WORKS } from "@/data/works";
+import { ALL_WORKS, CHINA_WORKS } from "@/data/works";
 import WorkTile, { tileRatio } from "./WorkTile";
 import { zoneForGallery } from "@/lib/galleries";
+import { MUST_ROUTE } from "@/lib/route";
 import { useIdSet } from "@/lib/store";
 
-const FILTERS = ["全部", "必看", "一层", "二层", "绘画", "雕塑", "古代文物", "建筑与空间", "武器与盔甲", "收藏", "未看"] as const;
+const FILTERS = ["全部", "中国文物", "必看", "一层", "二层", "绘画", "雕塑", "古代文物", "工艺与装饰", "建筑与空间", "武器与盔甲", "收藏", "未看"] as const;
 type F = (typeof FILTERS)[number];
-
-// A walking order through the must-see works: floor 1 north→south, then floor 2.
-const ROUTE_ORDER = ["f1-dendur", "f1-egypt", "f1-arms", "f1-american", "f1-medieval", "f1-eurosculpt", "f1-greek", "f1-rock", "f2-asian", "f2-american", "f2-europaint", "f2-euro19", "f2-modern", "f2-islamic"];
 
 export default function WorksList() {
   const [f, setF] = useState<F>("全部");
@@ -17,16 +15,13 @@ export default function WorksList() {
   const saved = useIdSet("met.saved");
   const visited = useIdSet("met.visited");
 
-  let list = WORKS.map((w) => ({ w }));
-  if (route) {
-    list = list
-      .filter(({ w }) => w.mustSee)
-      .sort((a, b) => ROUTE_ORDER.indexOf(zoneForGallery(a.w.gallery)?.id ?? "") - ROUTE_ORDER.indexOf(zoneForGallery(b.w.gallery)?.id ?? ""));
-  } else {
+  let list = (route ? MUST_ROUTE : ALL_WORKS).map((w) => ({ w }));
+  if (!route) {
     list = list.filter(({ w }) => {
       const z = zoneForGallery(w.gallery);
       switch (f) {
         case "全部": return true;
+        case "中国文物": return CHINA_WORKS.includes(w);
         case "必看": return w.mustSee;
         case "一层": return z?.floor === 1;
         case "二层": return z?.floor === 2;

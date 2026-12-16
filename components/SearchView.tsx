@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { MetLite } from "@/lib/met";
-import { WORKS, WORKS_BY_ID } from "@/data/works";
+import { ALL_WORKS, WORKS_BY_ID } from "@/data/works";
 import WorkCard from "./WorkCard";
 
 const PAGE = 12;
@@ -17,7 +17,7 @@ export default function SearchView() {
   const [offset, setOffset] = useState(0);
 
   const local = q.trim()
-    ? WORKS.filter((w) =>
+    ? ALL_WORKS.filter((w) =>
         [w.title, w.titleEn, w.artist, w.artistEn].some((s) => s.toLowerCase().includes(q.trim().toLowerCase())),
       )
     : [];
@@ -117,7 +117,7 @@ export default function SearchView() {
         </>
       )}
       {loading && !ids && <div className="empty">搜索中…</div>}
-      {!q && !ids && <div className="empty">可以用中文搜 40 件精选(比如“梵高”“佛”),<br />用英文搜大都会全部藏品。</div>}
+      {!q && !ids && <div className="empty">可以用中文搜 60 件精选(比如“梵高”“佛”),<br />用英文搜大都会全部藏品。</div>}
     </div>
   );
 }

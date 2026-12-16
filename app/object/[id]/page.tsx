@@ -1,9 +1,9 @@
-import { WORKS, WORKS_BY_ID } from "@/data/works";
+import { ALL_WORKS, WORKS_BY_ID } from "@/data/works";
 import GuideView from "@/components/GuideView";
 import MetObjectView from "@/components/MetObjectView";
 
 export function generateStaticParams() {
-  return WORKS.map((w) => ({ id: String(w.id) }));
+  return ALL_WORKS.map((w) => ({ id: String(w.id) }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
