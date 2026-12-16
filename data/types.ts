@@ -47,3 +47,39 @@ export type PriceInfo = {
   comps: { label: string; amount: string; url: string }[]; // 有据可查的参考价 (拍卖成交 / 估价 / 博物馆购入价)
   note?: string; // 说明: 博物馆藏品不出售、汇率、估价与成交的区别等
 };
+
+// ---- Guided routes (data/routes) ----
+// Every text field here follows the script rules (short sentences ending in 。！？,
+// no Latin letters) so the UI side can record intro / chapter intro / focus / bridge / outro.
+export type RoutePlace = {
+  name: string;
+  gallery: string;
+  text: string; // what this place is (used when the stop has no WorkGuide)
+};
+
+export type RouteStop = {
+  workId?: number; // a WorkGuide id (WORKS_BY_ID); omit for a place stop
+  place?: RoutePlace; // a room or space without its own WorkGuide
+  skill?: string; // painting route: the one skill this stop teaches
+  focus: string; // what to say/look at here, in the route's story
+  practice?: string; // a one-minute exercise
+  bridge?: string; // spoken transition to the next stop
+};
+
+export type RouteChapter = {
+  title: string;
+  era?: string;
+  intro: string;
+  stops: RouteStop[];
+};
+
+export type Route = {
+  id: string;
+  title: string;
+  subtitle: string;
+  minutes: number;
+  intro: string;
+  chapters: RouteChapter[];
+  outro: string;
+  takeaways?: string[]; // the method the visitor leaves with
+};
