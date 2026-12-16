@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "纽约大都会艺术博物馆 · 中文随身导览",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f3ec",
-    theme_color: "#f7f3ec",
+    background_color: "#171b18",
+    theme_color: "#171b18",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

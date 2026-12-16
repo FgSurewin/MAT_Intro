@@ -1,8 +1,10 @@
+import BackButton from "@/components/BackButton";
 import SlowLook from "@/components/SlowLook";
 
 export default function GuidePage() {
   return (
-    <main className="page">
+    <main className="page with-back">
+      <BackButton />
       <h1 className="page-title">怎么看艺术</h1>
       <p className="page-sub">不需要懂艺术史,也能看得进去。几个简单的方法。</p>
 

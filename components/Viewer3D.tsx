@@ -89,9 +89,9 @@ export default function Viewer3D({ src, alt, frame = "painting" }: Props) {
       </div>
       <div className="v3d-bar">
         <button className={`btn small ${gyro === "on" ? "on" : ""}`} onClick={toggleGyro}>
-          {gyro === "on" ? "◉ 体感 3D 已开" : gyro === "unsupported" ? "此设备不支持体感" : "◎ 开启体感 3D"}
+          {gyro === "on" ? "体感 3D 已开" : gyro === "unsupported" ? "此设备不支持体感" : "开启体感 3D"}
         </button>
-        <button className="btn small" onClick={() => setZoom(true)}>⤢ 放大看细节</button>
+        <button className="btn small" onClick={() => setZoom(true)}>放大看细节</button>
       </div>
       {zoom && <ZoomView src={src} alt={alt} onClose={() => setZoom(false)} />}
     </div>
@@ -99,7 +99,7 @@ export default function Viewer3D({ src, alt, frame = "painting" }: Props) {
 }
 
 // Full-screen pinch / drag zoom.
-function ZoomView({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+export function ZoomView({ src, preview, alt, onClose }: { src: string; preview?: string; alt: string; onClose: () => void }) {
   const [t, setT] = useState({ s: 1, x: 0, y: 0 });
   const pts = useRef(new Map<number, { x: number; y: number }>());
   const start = useRef<{ s: number; x: number; y: number; dist: number; cx: number; cy: number } | null>(null);
@@ -151,9 +151,9 @@ function ZoomView({ src, alt, onClose }: { src: string; alt: string; onClose: ()
       onDoubleClick={() => setT((v) => (v.s > 1 ? { s: 1, x: 0, y: 0 } : { ...v, s: 2.5 }))}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} draggable={false} style={{ transform: `translate(${t.x}px, ${t.y}px) scale(${t.s})` }} />
+      <img src={src} alt={alt} draggable={false} style={{ backgroundImage: preview ? `url(${preview})` : undefined, transform: `translate(${t.x}px, ${t.y}px) scale(${t.s})` }} />
       <button className="zoom-close" onClick={onClose} onPointerDown={(e) => e.stopPropagation()}>✕</button>
-      <div className="zoom-hint">双指缩放 · 拖动平移 · 双击放大/还原</div>
+      <div className="zoom-hint">双指缩放,拖动平移,双击放大或还原</div>
     </div>
   );
 }

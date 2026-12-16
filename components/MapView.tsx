@@ -1,123 +1,88 @@
 "use client";
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { ZONES, zoneForGallery, type Floor, type Zone } from "@/lib/galleries";
 import { WORKS } from "@/data/works";
+import { posOf, tintOf } from "@/lib/artmeta";
 import WorkCard from "./WorkCard";
 import { useIdSet } from "@/lib/store";
 
-type Pin = { n: number; id: number; x: number; y: number; must: boolean; zone: Zone };
+const inZone = (z: Zone) => WORKS.filter((w) => zoneForGallery(w.gallery)?.id === z.id);
+// Room labels on the plan are small, so the long official names get a short form.
+const SHORT: Record<string, string> = {
+  "f1-hall": "大厅", "f1-american": "美国馆", "f1-eurosculpt": "欧洲雕塑", "f1-lehman": "雷曼收藏", "f1-greek": "希腊罗马",
+  "f1-rock": "非洲 大洋洲 美洲", "f1-modern": "现当代艺术", "f1-egypt": "古埃及", "f2-balcony": "大厅 回廊", "f2-neareast": "古代 近东", "f2-europaint": "欧洲绘画",
+  "f2-euro19": "十九世纪", "f2-cypriot": "塞浦 路斯", "f2-american": "美国馆", "f2-modern": "现当代艺术", "f2-music": "乐器版画",
+};
+// The picture that stands for a room; otherwise the room's first must-see.
+const COVER: Record<string, number> = { "f2-asian": 42725, "f2-europaint": 437881, "f2-euro19": 436532, "f2-islamic": 449537, "f2-american": 11122, "f1-egypt": 544227, "f1-arms": 23939 };
+const X0 = 5, Y0 = 12, W = 410, H = 276; // extent of the zones in lib/galleries
 
 export default function MapView() {
   const [floor, setFloor] = useState<Floor>(2);
   const [sel, setSel] = useState<string | null>(null);
-  const router = useRouter();
   const visited = useIdSet("met.visited");
 
-  const pins = useMemo(() => {
-    const byZone = new Map<string, { w: (typeof WORKS)[number]; n: number }[]>();
-    WORKS.forEach((w, i) => {
-      const z = zoneForGallery(w.gallery);
-      if (!z) return;
-      if (!byZone.has(z.id)) byZone.set(z.id, []);
-      byZone.get(z.id)!.push({ w, n: i + 1 });
-    });
-    const out: Pin[] = [];
-    for (const [zid, items] of byZone) {
-      const z = ZONES.find((zz) => zz.id === zid)!;
-      const [x, y, w, h] = z.rect;
-      const cols = Math.max(1, Math.min(items.length, Math.floor((w - 8) / 17)));
-      items.forEach(({ w: work, n }, k) => {
-        const c = k % cols;
-        const r = Math.floor(k / cols);
-        out.push({ n, id: work.id, x: x + 12 + c * 17, y: y + 26 + r * 17, must: work.mustSee, zone: z });
-      });
-    }
-    return out;
-  }, []);
-
   const zones = ZONES.filter((z) => z.floor === floor);
-  const floorPins = pins.filter((p) => p.zone.floor === floor);
-  const selZone = ZONES.find((z) => z.id === sel);
-  const selWorks = selZone ? WORKS.filter((w) => zoneForGallery(w.gallery)?.id === selZone.id) : [];
-  const count = (f: Floor) => pins.filter((p) => p.zone.floor === f).length;
+  const selZone = zones.find((z) => z.id === sel);
+  const list = selZone ? inZone(selZone) : zones.flatMap(inZone);
 
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div className="floor-switch">
+      <div className="map-head">
+        <h1 className="page-title">{floor === 1 ? "一层" : "二层"}地图</h1>
+        <div className="switch">
           {([1, 2] as Floor[]).map((f) => (
-            <button key={f} className={floor === f ? "on" : ""} onClick={() => { setFloor(f); setSel(null); }}>
-              {f === 1 ? "一层" : "二层"} · {count(f)}
+            <button key={f} aria-pressed={floor === f} className={floor === f ? "on" : ""} onClick={() => { setFloor(f); setSel(null); }}>
+              {f === 1 ? "一层" : "二层"}
             </button>
           ))}
         </div>
-        <span style={{ fontSize: 13, color: "var(--muted)" }}>
-          已看 {visited.ids.length}/{WORKS.length}
-        </span>
       </div>
 
-      <div className="map-wrap">
-        <svg viewBox="0 0 420 300" role="img" aria-label="楼层示意图">
-          <text x="210" y="298" textAnchor="middle" style={{ fontSize: 8, fill: "#8b8174" }}>
-            ▼ 第五大道 · 正门
-          </text>
-          <text x="417" y="8" textAnchor="end" style={{ fontSize: 7, fill: "#8b8174" }}>北 →</text>
-          {zones.map((z) => {
-            const [x, y, w, h] = z.rect;
-            const cls = `zone ${sel && sel !== z.id ? "dim" : ""} ${sel === z.id ? "sel" : ""}`;
-            return (
-              <g key={z.id} className={cls} onClick={() => setSel(sel === z.id ? null : z.id)}>
-                <rect x={x} y={y} width={w} height={h} rx={5} fill={z.color} />
-                <text x={x + 5} y={y + 11}>{z.name.length > 11 ? z.name.slice(0, 11) + "…" : z.name}</text>
-                {z.ranges.length > 0 && (
-                  <text x={x + 5} y={y + h - 5} style={{ fontSize: 6.5, fill: "#8b8174" }}>
-                    {z.ranges.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(", ")}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-          {floorPins.map((p) => (
-            <g key={p.id} className="pin" onClick={() => router.push(`/object/${p.id}`)}>
-              <circle cx={p.x} cy={p.y} r={7} fill={visited.has(p.id) ? "#4d8a45" : p.must ? "#8a2a1f" : "#a98549"} />
-              <text x={p.x} y={p.y + 2.5} textAnchor="middle">{p.n}</text>
-            </g>
-          ))}
-        </svg>
-        <div className="map-legend">
-          <span><b style={{ color: "#8a2a1f" }}>●</b> 必看 <b style={{ color: "#a98549" }}>●</b> 精选 <b style={{ color: "#4d8a45" }}>●</b> 已看</span>
-          <span>点展区看清单,点数字看讲解</span>
-        </div>
+      <div className="plan">
+        {zones.map((z) => {
+          const works = inZone(z);
+          const cover = works.find((w) => w.id === COVER[z.id]) ?? works.find((w) => w.img && w.mustSee) ?? works.find((w) => w.img);
+          const [x, y, w, h] = z.rect;
+          const left = works.filter((k) => !visited.has(k.id)).length;
+          return (
+            <button
+              key={z.id}
+              className={`room ${sel === z.id ? "sel" : ""} ${sel && sel !== z.id ? "dim" : ""} ${w < 60 ? "narrow" : ""}`}
+              aria-pressed={sel === z.id}
+              aria-label={`${z.name},${works.length} 件精选,${left} 件还没看`}
+              style={{
+                left: `${((x - X0) / W) * 100}%`, top: `${((y - Y0) / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%`,
+                background: cover ? tintOf(cover.id) : undefined,
+              }}
+              onClick={() => setSel(sel === z.id ? null : z.id)}
+            >
+              {cover && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={cover.img} alt="" style={{ objectPosition: posOf(cover.id) }} />
+              )}
+              <span>{SHORT[z.id] ?? z.name}</span>
+              {works.length > 0 && <b>{left || "✓"}</b>}
+            </button>
+          );
+        })}
       </div>
+      <p className="plan-note">
+        下方是第五大道正门,右边是北。数字是还没看的件数,全馆已看 {WORKS.filter((w) => visited.has(w.id)).length} 件,共 {WORKS.length} 件。
+      </p>
 
-      {selZone ? (
-        <div className="zone-panel">
-          <h3>{selZone.name}</h3>
-          <div className="page-sub">{selZone.en}</div>
-          {selWorks.length ? (
-            <div className="list">
-              {selWorks.map((w) => (
-                <WorkCard key={w.id} w={w} index={WORKS.indexOf(w) + 1} />
-              ))}
-            </div>
-          ) : (
-            <div className="note">这个展区暂时没有精选讲解,可以在“搜索”里按名字查找展品。</div>
-          )}
-        </div>
+      <h2 className="sub">{selZone ? selZone.name : `${floor === 1 ? "一层" : "二层"}的精选`}</h2>
+      {selZone && selZone.ranges.length > 0 && (
+        <p className="sub-note">{selZone.ranges.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join("、")} 展厅</p>
+      )}
+      {list.length ? (
+        <div className="list">{list.map((w) => <WorkCard key={w.id} w={w} />)}</div>
       ) : (
-        <div className="zone-panel">
-          <h3>{floor === 1 ? "一层" : "二层"}的精选</h3>
-          <div className="list">
-            {WORKS.filter((w) => zoneForGallery(w.gallery)?.floor === floor).map((w) => (
-              <WorkCard key={w.id} w={w} index={WORKS.indexOf(w) + 1} />
-            ))}
-          </div>
-        </div>
+        <p className="sub-note">这个展区暂时没有精选讲解,可以在“搜索”里按名字查找展品。</p>
       )}
 
       <p className="note">
-        这是按展厅编号画的示意图,只表示大致方位,不是官方地图。每件展品都标了展厅号,在馆内跟着展厅门口的数字走最准。展品偶尔会撤展或换位置,以现场为准。
+        这是按展厅编号画的示意图,只表示大致方位,不是官方地图。在馆内跟着展厅门口的数字走最准。展品偶尔会撤展或换位置,以现场为准。
       </p>
     </div>
   );

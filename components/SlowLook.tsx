@@ -31,9 +31,9 @@ export default function SlowLook() {
 
   return (
     <div className="slow">
-      <div style={{ fontSize: 13, opacity: 0.7, letterSpacing: ".1em" }}>慢看练习 · 约 3 分钟</div>
+      <h2>慢看练习,约 3 分钟</h2>
       <div className="prompt">{on || sec > 0 ? (done ? "结束了。这 3 分钟里,你和这件作品之间发生了什么?" : PROMPTS[i]) : "选一件让你停下脚步的作品,站好,然后点开始。每 25 秒换一个问题。"}</div>
-      <div className="timer">{on || sec > 0 ? `${mm}:${ss} · ${Math.min(i + 1, PROMPTS.length)}/${PROMPTS.length}` : " "}</div>
+      <div className="timer">{on || sec > 0 ? `${mm}:${ss},第 ${Math.min(i + 1, PROMPTS.length)} 题,共 ${PROMPTS.length} 题` : " "}</div>
       <div className="actions" style={{ justifyContent: "center" }}>
         <button className="btn primary" onClick={() => { if (done) setSec(0); setOn(!on); }}>
           {on ? "暂停" : sec > 0 && !done ? "继续" : "开始"}

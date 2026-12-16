@@ -72,14 +72,14 @@ export default function SearchView() {
 
       {local.length > 0 && (
         <>
-          <h3 style={{ fontFamily: "var(--serif)", margin: "8px 0" }}>精选里的结果</h3>
+          <h2 className="sub">精选里的结果</h2>
           <div className="list">{local.map((w) => <WorkCard key={w.id} w={w} />)}</div>
         </>
       )}
 
       {ids && (
         <>
-          <h3 style={{ fontFamily: "var(--serif)", margin: "18px 0 4px" }}>全馆藏品</h3>
+          <h2 className="sub">全馆藏品</h2>
           <p className="note" style={{ margin: "0 0 8px" }}>Met 官方数据,共 {total} 件匹配(只支持英文检索)。</p>
           {ids.length === 0 && !loading && <div className="empty">没有找到。试试英文关键词。</div>}
           <div className="list">
@@ -93,12 +93,12 @@ export default function SearchView() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={o.primaryImageSmall} alt={o.title} loading="lazy" />
                     ) : (
-                      <span style={{ fontSize: 12, color: "#8b8174" }}>{o ? "无图" : "…"}</span>
+                      <span className="thumb-empty">{o ? "无图" : "…"}</span>
                     )}
                   </div>
                   <div className="card-body">
-                    <div className="card-title" style={{ fontSize: 15 }}>{o?.title || "加载中…"}</div>
-                    <div className="card-meta">{[o?.artistDisplayName || o?.culture, o?.objectDate].filter(Boolean).join(" · ")}</div>
+                    <div className="card-title met">{o?.title || "加载中…"}</div>
+                    <div className="card-meta">{[o?.artistDisplayName || o?.culture, o?.objectDate].filter(Boolean).join(",")}</div>
                     {o && (
                       <div className="badges">
                         <span className="badge gray">{o.GalleryNumber ? `${o.GalleryNumber} 展厅` : "未展出"}</span>

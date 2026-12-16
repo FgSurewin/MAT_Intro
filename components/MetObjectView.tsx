@@ -22,30 +22,30 @@ export default function MetObjectView({ id }: { id: number }) {
   const zone = zoneForGallery(o.GalleryNumber);
   const isPainting = /paint/i.test(o.classification || o.objectName || "");
   return (
-    <article>
-      <div style={{ position: "relative" }}>
+    <article className="work">
+      <div className="met-hero">
         <BackButton />
         {o.primaryImageSmall ? (
           <Viewer3D src={o.primaryImageSmall} alt={o.title} frame={isPainting ? "painting" : "object"} />
         ) : (
-          <div className="hero"><div className="hero-empty">Met 开放数据里没有这件作品的图片。</div></div>
+          <div className="work-noimg">Met 开放数据里没有这件作品的图片。</div>
         )}
       </div>
-      <div className="detail">
+      <div className="work-body">
         <div className="badges">
           {o.GalleryNumber ? (
             <span className="badge gray">
-              {zone ? `${floorLabel(zone.floor)} · ${zone.name} · ` : ""}{o.GalleryNumber} 展厅
+              {zone ? `${floorLabel(zone.floor)} ${zone.name},` : ""}{o.GalleryNumber} 展厅
             </span>
           ) : (
             <span className="badge gray">目前未展出</span>
           )}
           <span className="badge gray">暂无中文讲解</span>
         </div>
-        <h1 style={{ fontSize: 22 }}>{o.title}</h1>
+        <h1 className="plain-title">{o.title}</h1>
         <dl className="facts">
           {o.artistDisplayName && (<><dt>作者</dt><dd>{o.artistDisplayName}{o.artistDisplayBio ? ` (${o.artistDisplayBio})` : ""}</dd></>)}
-          {(o.culture || o.dynasty || o.period) && (<><dt>文化</dt><dd>{[o.culture, o.dynasty, o.period].filter(Boolean).join(" · ")}</dd></>)}
+          {(o.culture || o.dynasty || o.period) && (<><dt>文化</dt><dd>{[o.culture, o.dynasty, o.period].filter(Boolean).join(",")}</dd></>)}
           {o.objectDate && (<><dt>年代</dt><dd>{o.objectDate}</dd></>)}
           {o.medium && (<><dt>材质</dt><dd>{o.medium}</dd></>)}
           {o.dimensions && (<><dt>尺寸</dt><dd>{o.dimensions}</dd></>)}

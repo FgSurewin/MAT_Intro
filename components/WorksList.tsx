@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { WORKS } from "@/data/works";
-import WorkCard from "./WorkCard";
+import WorkTile, { tileRatio } from "./WorkTile";
 import { zoneForGallery } from "@/lib/galleries";
 import { useIdSet } from "@/lib/store";
 
@@ -17,7 +17,7 @@ export default function WorksList() {
   const saved = useIdSet("met.saved");
   const visited = useIdSet("met.visited");
 
-  let list = WORKS.map((w, i) => ({ w, n: i + 1 }));
+  let list = WORKS.map((w) => ({ w }));
   if (route) {
     list = list
       .filter(({ w }) => w.mustSee)
@@ -38,35 +38,40 @@ export default function WorksList() {
   }
   const total = list.reduce((s, { w }) => s + w.minutes, 0);
 
+  // Two flush columns, each new work going to the shorter one.
+  const cols: (typeof list)[] = [[], []];
+  const h = [0, 0];
+  list.forEach((x) => {
+    const c = h[0] <= h[1] ? 0 : 1;
+    cols[c].push(x);
+    h[c] += 1 / tileRatio(x.w.id);
+  });
+
   return (
     <div>
-      <div className="actions" style={{ marginTop: 0 }}>
-        <button className={`btn ${route ? "primary" : ""}`} onClick={() => setRoute(!route)}>
-          {route ? "✓ 必看路线" : "按必看路线排序"}
-        </button>
+      <div className="wall-bar">
+        <button className={route ? "on" : ""} aria-pressed={route} onClick={() => setRoute(!route)}>必看路线</button>
+        {FILTERS.map((x) => (
+          <button key={x} className={!route && f === x ? "on" : ""} aria-pressed={!route && f === x} onClick={() => { setRoute(false); setF(x); }}>
+            {x}
+          </button>
+        ))}
       </div>
-      {!route && (
-        <div className="chips">
-          {FILTERS.map((x) => (
-            <button key={x} className={`chip ${f === x ? "on" : ""}`} onClick={() => setF(x)}>
-              {x}
-            </button>
-          ))}
-        </div>
-      )}
-      <p className="note" style={{ marginTop: 4 }}>
+      <p className="wall-sum">
         {route
-          ? `从一层的丹铎神庙出发,再上二层,共 ${list.length} 件,观看约 ${total} 分钟(不含走路)。`
-          : `${list.length} 件 · 建议观看约 ${total} 分钟`}
+          ? `从一层丹铎神庙出发,再上二层,共 ${list.length} 件,约 ${total} 分钟,不含走路。`
+          : `${list.length} 件,全部看完约 ${total} 分钟`}
       </p>
-      {list.length ? (
-        <div className="list">
-          {list.map(({ w, n }, i) => (
-            <WorkCard key={w.id} w={w} index={route ? i + 1 : n} />
+      {!list.length ? (
+        <div className="empty">{f === "收藏" ? "还没有收藏。在讲解页点“收藏”,就会出现在这里。" : "这里没有作品了,换个分类看看。"}</div>
+      ) : route ? (
+        <div className="route">{list.map(({ w }, i) => <WorkTile key={w.id} w={w} step={i + 1} />)}</div>
+      ) : (
+        <div className="wall">
+          {cols.map((c, k) => (
+            <div key={k}>{c.map(({ w }) => <WorkTile key={w.id} w={w} />)}</div>
           ))}
         </div>
-      ) : (
-        <div className="empty">这里还没有作品。</div>
       )}
     </div>
   );
