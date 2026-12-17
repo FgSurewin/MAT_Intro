@@ -22,9 +22,10 @@ def _sound(c):
 
 
 def _digits(text):
-    """2016 年 -> 二零一六年, 48 -> 四十八, so that written and heard numbers compare equal."""
+    """2016 年 -> 二零一六年, 1300 年前 -> 一千三百年前, 48 -> 四十八, so that written and heard numbers compare equal."""
     import cn2an
-    text = re.sub(r"(\d{4})(?=\s*年)", lambda m: "".join("零一二三四五六七八九"[int(d)] for d in m[1]), text)
+    text = text.replace("〇", "零")
+    text = re.sub(r"(\d{4})(?=\s*年(?!\s*(?:前|过去|来|间|历史|的历史|以前|之前|后|以后|之后)))", lambda m: "".join("零一二三四五六七八九"[int(d)] for d in m[1]), text)
     return re.sub(r"\d+(\.\d+)?", lambda m: cn2an.an2cn(m[0]), text)
 
 
