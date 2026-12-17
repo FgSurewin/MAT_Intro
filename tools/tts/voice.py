@@ -8,6 +8,9 @@ VOICE = "vox_female"
 VOICES = ["vox_female", "vox_male", "Serena", "Vivian", "Uncle_Fu", "Dylan"]
 STYLE = "像博物馆里经验丰富的导游，面对面给朋友讲解，语气自然亲切，娓娓道来，语速适中，有停顿。"
 
+# Rare characters the model reads wrongly, written as common ones with the same sound. Only the voice sees these.
+READ_AS = {"〇": "零", "周昉": "周访", "夹纻": "夹住", "锔钉": "居钉", "锔": "居", "米芾": "米福", "拂菻": "福林", "椽": "船", "簃": "移", "大都会": "大督会"}
+
 _model = None
 
 
@@ -15,7 +18,8 @@ def say(text, seed):
     """Returns (mono float32 samples, sample rate)."""
     global _model
     import torch
-    text = text.replace("〇", "零")
+    for a, b in READ_AS.items():
+        text = text.replace(a, b)
     torch.manual_seed(seed)
     if VOICE.startswith("vox_"):
         if _model is None:

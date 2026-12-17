@@ -61,12 +61,12 @@ def save_mp3(path, a, sr):
     part.replace(path)
 
 
-def record(work):
+def record(work, first=0):
     parts, starts, t, worst = [], [], 0.0, 1.0
     for n, sentences in enumerate(work["paragraphs"]):
         best = None
         for k in range(TRIES):
-            a, sr = voice.say("".join(sentences), seed=1000 * k + 7)
+            a, sr = voice.say("".join(sentences), seed=1000 * (first + k) + 7)
             a = trim(a, sr)
             ok, at, heard = listen(to16k(a, sr), sentences)
             if best is None or ok > best[0]:
@@ -93,6 +93,7 @@ def main():
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--skip", help="leave out a category, for example 绘画")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--take", type=int, default=0, help="another number gives another reading of the same text")
     o = ap.parse_args()
     AUDIO.mkdir(parents=True, exist_ok=True)
     index = json.loads(INDEX.read_text("utf8")) if INDEX.exists() else {}
@@ -105,7 +106,7 @@ def main():
             print(" ", w["id"], w["title"])
             continue
         t0 = time.time()
-        a, sr, starts, ok = record(w)
+        a, sr, starts, ok = record(w, o.take * TRIES)
         save_mp3(AUDIO / f"{w['id']}.mp3", a, sr)
         index[w["id"]] = {"print": w["print"], "seconds": round(len(a) / sr, 1), "starts": starts}
         INDEX.write_text(json.dumps(dict(sorted(index.items(), key=lambda x: [t.zfill(9) for t in x[0].split("-")])), separators=(",", ":")).replace('},"', '},\n"') + "\n", "utf8")

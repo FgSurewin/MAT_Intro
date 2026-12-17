@@ -20,7 +20,7 @@ export function useSpeech(w: { key: string; title: string; img?: string; text?: 
   const audio = useRef<HTMLAudioElement | null>(null);
   const [state, setState] = useState<SpeechState>("idle");
   const [at, setAt] = useState(0);
-  const src = rec ? `/audio/${w.key}.mp3?v=${rec.print}` : null;
+  const src = rec ? `/audio/${w.key}.mp3?v=${rec.print}-${rec.seconds}` : null;
 
   useEffect(() => {
     if (!src || !rec) return;
